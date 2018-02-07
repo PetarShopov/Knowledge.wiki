@@ -48,3 +48,114 @@ In JavaScript, there are two kinds of local scope: function scope and block scop
 Let's talk about function scopes first.
 
 ## Function scope
+
+When you declare a variable in a function, you can access this variable only within the function. You can't get this variable once you get out of it.
+
+In the example below, the variable hello is in the sayHello scope:
+```
+function sayHello () {
+  const hello = 'Hello CSS-Tricks Reader!'
+  console.log(hello)
+}
+
+sayHello() // 'Hello CSS-Tricks Reader!'
+console.log(hello) // Error, hello is not defined
+```
+
+## Block scope
+
+When you declare a variable with `const` or `let` within a curly brace (`{}`), you can access this variable only within that curly brace.
+
+In the example below, you can see that `hello` is scoped to the curly brace:
+
+```
+{
+  const hello = 'Hello CSS-Tricks Reader!'
+  console.log(hello) // 'Hello CSS-Tricks Reader!'
+}
+
+console.log(hello) // Error, hello is not defined
+```
+
+The block scope is a subset of a function scope since functions need to be declared with curly braces (unless you're using arrow functions with an implicit return).
+
+## Function hoisting and scopes
+
+Functions, when declared with a function declaration, are always hoisted to the top of the current scope. So, these two are equivalent:
+
+```
+// This is the same as the one below
+sayHello()
+function sayHello () {
+  console.log('Hello CSS-Tricks Reader!')
+}
+
+// This is the same as the code above
+function sayHello () {
+  console.log('Hello CSS-Tricks Reader!')
+}
+sayHello()
+```
+When declared with a function expression, functions are not hoisted to the top of the current scope.
+```
+sayHello() // Error, sayHello is not defined
+const sayHello = function () {
+  console.log(aFunction)
+}
+```
+Because of these two variations, function hoisting can potentially be confusing, and should not be used. Always declare your functions before you use them.
+
+## Functions do not have access to each other's scopes
+
+Functions do not have access to each other's scopes when you define them separately, even though one function may be used in another.
+
+In this example below, `second` does not have access to `firstFunctionVariable`.
+```
+function first () {
+  const firstFunctionVariable = `I'm part of first`
+}
+
+function second () {
+  first()
+  console.log(firstFunctionVariable) // Error, firstFunctionVariable is not defined
+}
+```
+
+## Nested scopes
+
+When a function is defined in another function, the inner function has access to the outer function's variables. This behavior is called *lexical scoping*.
+
+However, the outer function does not have access to the inner function's variables.
+```
+function outerFunction () {
+  const outer = `I'm the outer function!`
+
+  function innerFunction() {
+    const inner = `I'm the inner function!`
+    console.log(outer) // I'm the outer function!
+  }
+
+  console.log(inner) // Error, inner is not defined
+}
+```
+To visualize how scopes work, you can imagine one-way glass. You can see the outside, but people from the outside cannot see you.
+If you have scopes within scopes, visualize multiple layers of one-way glass.
+After understanding everything about scopes so far, you're well primed to figure out what closures are.
+
+# Closures
+
+Whenever you create a function within another function, you have created a closure. The inner function is the closure. This closure is usually returned so you can use the outer function's variables at a later time.
+```
+function outerFunction () {
+  const outer = `I see the outer variable!`
+
+  function innerFunction() {
+    console.log(outer)
+  }
+
+  return innerFunction
+}
+
+outerFunction()() // I see the outer variable!
+```
+
