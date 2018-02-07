@@ -1,0 +1,50 @@
+# Scope
+
+A scope in JavaScript defines what variables you have access to. There are two kinds of scope – global scope and local scope.
+
+## Global scope
+
+If a variable is declared outside all functions or curly braces ({}), it is said to be defined in the global scope. This is true only with JavaScript in web browsers. You declare global variables in Node.js differently, but we won't go into Node.js.
+
+`const globalVariable = 'some value'`
+
+Once you've declared a global variable, you can use that variable anywhere in your code, even in functions.
+
+```
+const hello = 'Hello CSS-Tricks Reader!'
+
+function sayHello () {
+  console.log(hello)
+}
+
+console.log(hello) // 'Hello CSS-Tricks Reader!'
+sayHello() // 'Hello CSS-Tricks Reader!'
+```
+Although you can declare variables in the global scope, it is advised not to. This is because there is a chance of naming collisions, where two or more variables are named the same. If you declared your variables with const or let, you would receive an error whenever you a name collision happens. This is undesirable.
+
+```
+// Don't do this!
+let thing = 'something'
+let thing = 'something else' // Error, thing has already been declared
+```
+
+If you declare your variables with var, your second variable overwrites the first one after it is declared. This also undesirable as you make your code hard to debug.
+
+```
+// Don't do this!
+var thing = 'something'
+var thing = 'something else' // perhaps somewhere totally different in your code
+console.log(thing) // 'something else'
+```
+
+So, you should always declare local variables, not global variables.
+
+## Local Scope
+
+Variables that are usable only in a specific part of your code are considered to be in a local scope. These variables are also called local variables.
+
+In JavaScript, there are two kinds of local scope: function scope and block scope.
+
+Let's talk about function scopes first.
+
+## Function scope
