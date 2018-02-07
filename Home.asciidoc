@@ -1,1 +1,2 @@
-Welcome to the Knowledge wiki!
+## JavaScript Knowledge Base
+1. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Scope-and-Closures[Scope and Closures]
