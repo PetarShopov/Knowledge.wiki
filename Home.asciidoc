@@ -1,2 +1,13 @@
 ## JavaScript Knowledge Base
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Scope-and-Closures[Scope and Closures]
+
+## Recommended Books and Articles
+1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
+2. link:http://exploringjs.com/es6/index.html[Exploring ES6 (O`REILLY)]
+3. link:http://exploringjs.com/es2016-es2017/index.html[Exploring ES2016 and ES2017 (O`REILLY)]
+4. link:https://blog.sessionstack.com/tagged/tutorial[How JS works? Tutorials by Session Stack]
+5. link:https://github.com/getify/You-Dont-Know-JS[You don't know JS - tutorials]
+
+
+
+
