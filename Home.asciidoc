@@ -1,5 +1,8 @@
 ## JavaScript Knowledge Base
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Scope-and-Closures[Scope and Closures]
+2. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
+3. link:https://github.com/PetarShopov/Knowledge/wiki/JS-Module-Systems-Showdown:-CommonJS-vs-AMD-vs-ES2015[JS Module Systems Showdown: CommonJS vs AMD vs ES2015]
+4. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 
 ## Recommended Books and Articles
 1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
