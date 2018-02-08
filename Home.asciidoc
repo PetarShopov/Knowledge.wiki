@@ -2,7 +2,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Scope-and-Closures[Scope and Closures]
 2. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
 3. link:https://github.com/PetarShopov/Knowledge/wiki/Event-Loop[Event Loop]
-4. link:https://github.com/PetarShopov/Knowledge/wiki/JS-Module-Systems-Showdown:-CommonJS-vs-AMD-vs-ES2015[JS Module Systems Showdown: CommonJS vs AMD vs ES2015]
+4. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
 5. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 
 ## Recommended Books and Articles
