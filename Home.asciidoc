@@ -1,9 +1,10 @@
 ## JavaScript Knowledge Base
-1. link:https://github.com/PetarShopov/Knowledge/wiki/Scope-and-Closures[Scope and Closures]
-2. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
-3. link:https://github.com/PetarShopov/Knowledge/wiki/Event-Loop[Event Loop]
-4. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
-5. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Functional-Programming.-Pure-and-Higher-Order-Functions.[Functional Programming. Pure and Higher-Order Functions]
+2. link:https://github.com/PetarShopov/Knowledge/wiki/Scope-and-Closures[Scope and Closures]
+3. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
+4. link:https://github.com/PetarShopov/Knowledge/wiki/Event-Loop[Event Loop]
+5. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
+6. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 
 ## Recommended Books and Articles
 1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
