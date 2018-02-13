@@ -45,9 +45,96 @@ console.log('Bye');
 
 It’s interesting to note that ES6 specifies how the event loop should work, meaning that technically it’s within the scope of the JS engine’s responsibilities, which is no longer playing just a hosting environment role. One main reason for this change is the introduction of Promises in ES6 because the latter require access to a direct, fine-grained control over scheduling operations on the event loop queue (we’ll discuss them in a greater detail later).
 
+## What about asynchronous code in JavaScript?
 
+Javascript is single threaded. All asynchronous code in JavaScript is based on Web APIs that are provided by the browser. These vary on functionality and purpose, but all of them provide the possibility of executing a callback function. We could distinguish two groups of such APIs.
 
+The first big group comprises the APIs that fires a callback after some work is done. It could be handling AJAX request, an **onload** handler within the DOM or maybe a web worker response. The callback is fired as when something changes, and the purpose of this callback is to react on this changes. When a callback must be executed, it is added to the Event handlers queue.
 
+The second group includes the **setTimeout(callback, time)** and **setInterval(callback, time)** functions. For those who never faced these function I should explain:
+
+* **setTimeout** – runs a callback once after specified amount of time
+* **setInterval** – runs a callback at a specified time interval
+
+These functions are not reacting to changes, but just running our code. One of their main purpose is to provide us the means of breaking synchronous execution into asynchronous parts. It is important to remember that these functions don’t guarantee that callback will be executed after the amount of time that you specify. They do guarantee that callback will be added to the Event handlers queue, but, as we know, it could already have handlers waiting for execution. So, “time” argument should be treated as “not earlier than, but after the specified time”.
+
+## How to achieve parallelism in JavaScript
+
+I’ve already mentioned that JavaScript is single-threaded in the same execution context. Because of that we have two options to achieve parallelism in JavaScript.
+
+The first one option is pseudo-parallelism based on setTimeout function. Its main idea is to unblock user interaction with the interface, but, at the same time, execute logic that is needed to be executed. This approach is based on breaking execution into parts. The following code demonstrates an implementation of this approach.
+
+```
+function appendResult(result) {
+    var div = document.createElement('div');
+    div.innerText = result;
+    results.appendChild(div);
+}
+ 
+function calculatePi(pi, n) {
+    for (; ; n += 4) {
+        pi = pi + (4 / n) - (4 / (n + 2));
+ 
+        if ((n - 1) % 20000000 == 0) {
+            appendResult(pi);
+            setTimeout(function () {
+                calculatePi(pi, n + 4);
+            });
+            return;
+        }
+    }
+}
+ 
+startCalculation.onclick = function () {
+    calculatePi(0, 1);
+}
+```
+
+The second option is to use WebWorkers. WebWorkers represent the concept of parallel threads in JavaScript, but with some limitations:In this example, the calculation is divided into separate blocks so that the user could interact with the interface between the executions of these blocks.
+
+* It isn’t possible to access DOM elements inside the web worker instance. Actually you are forbidden to pass any kind of reference to the DOM structure and its related functions.
+* Communication with the worker is based on messages via the postMessage() method and “message” event.
+* There are no window, document and parent objects inside the worker.
+ 
+All these limitations are added to block any possibility of changing the DOM, which isn’t thread-safe, from inside the workers. The main usage of workers is for heavy background calculations. The following example shows how to use a worker for π calculation:
+```
+// Some magic to run function as WebWorker
+var workerBlob = new Blob(["(" + worker.toString() + ")()"], { type: 'text/javascript' }),
+    workerInstance;
+ 
+startButton.onclick = function () {
+    if (workerInstance) {
+        workerInstance.terminate();
+    }
+ 
+    output.innerHTML = "";
+    workerInstance = new Worker(URL.createObjectURL(workerBlob));
+    workerInstance.onmessage = function (e) {
+        output.innerHTML += "<div>" + e.data + '</div>';
+    };
+    workerInstance.postMessage(null);
+};
+ 
+function worker() {
+    onmessage = function (e) {
+        var pi = 0,
+              n = 1;
+        for (var n = 1; ; n += 4) {
+            pi = pi + (4 / n) - (4 / (n + 2));
+ 
+            if ((n - 1) % 200000000 == 0) {
+                postMessage(pi);
+ 
+            }
+        }
+    };
+}
+```
+f you need to process a big amount of data or to make some heavy calculations and there is no need to support the old versions of browsers, then I would recommend you to use **WebWorkers**, because of their performance and real implementation of parallelism. But, if you just need to handle a collection of objects and you can sacrifice some time to unlock interface for user interaction, then you can use pseudo-parallelism based on **setTimeout**.
+
+## Conclusion
+
+Answering the question, JavaScript is single-threaded in the same context, but browser Web APIs are not. Also we have possibility of simulating parallelism by using **setTimeout** function or, with some limitations, by the use of the real parallelism provided by **WebWorkers**.
 
 
 
