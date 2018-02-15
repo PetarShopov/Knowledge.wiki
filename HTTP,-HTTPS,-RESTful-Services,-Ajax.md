@@ -1,0 +1,109 @@
+## HTTP and HTTPS
+
+Hyper Text Transfer Protocol Secure (HTTPS) is the secure version of HTTP, the protocol over which data is sent between your browser and the website that you are connected to. The 'S' at the end of HTTPS stands for 'Secure'. It means all communications between your browser and the website are encrypted.
+
+## RESTful Services
+
+Representational state transfer (REST) is a style of software architecture. As described in a dissertation by Roy Fielding, REST is an "architectural style" that basically exploits the existing technology and protocols of the Web.
+
+RESTful is typically used to refer to web services implementing such an architecture.
+
+## Difference between REST and AJAX
+
+* AJAX basically refers to making asynchronous request in JavaScript, traditionally sending/receiving XML (although nowadays, JSON is often used instead of XML). So that's the technique you use on client-side.
+
+* REST is a concept for HTTP request exchange, so you're making RESTful request calls (e.g. 'get') against the REST-API you implemented on server side.
+
+They’re not alternatives. They’re overlapping concepts.
+
+AJAX may stand for Asynchronous JavaScript and XML, but it really just refers to using any kind of asynchronous HTTP call from a web front-end to a server back-end. Similarly, XHR/XmlHttpRequest() is used for AJAX calls, but there’s no requirement to use XML as the serialization format. In fact, most of the data transferred by XHR is JSON these days because XML is bulky and hard to read.
+
+REST is a paradigm for designing web services. Namely, it:
+
+* is built on HTTP and makes use of existing HTTP verbs (GET/POST/PUT/DELETE/etc.)
+* uses a logical/intuitive URL structure to represent different API endpoints named after business objects
+* is not stateful (all state information is kept client-side, and all information needed by the web service to fulfill a request is encapsulated in the request itself)
+
+I.e. `GET /users` and `DELETE /users/bob` should do exactly what they sound like (retrieve a list of users and delete the user “bob”). A true RESTful API won’t make me do something like `POST /delete_customer` with the customer ID specified in the form data or as part of the session data.
+
+There are a lot of other nuances (Representational state transfer), but this is the gist of what people generally mean when they say RESTful.
+
+So most modern AJAX calls are to RESTful APIs using JSON serialization. But REST APIs are also used by non-web-applications (e.g. mobile or desktop applications). Outside of the context of a web client, it’s not really referred to as AJAX, since the “asynchronous” part of AJAX is primarily to distinguish AJAX requests from page loads or form submissions that cause a page refresh.
+
+Finally, when you submit a question or answer to Quora, it’s AJAX but not a REST call. The main endpoint used seems to be /webnode2. That’s clearly not a very RESTful API design. Additionally, it looks to be a JSON-based RPC protocol.
+
+## The XMLHttpRequest Object
+
+All modern browsers have a built-in XMLHttpRequest object to request data from a server. The XMLHttpRequest object can be used to request data from a web server.
+
+The XMLHttpRequest object is a developers dream, because you can:
+
+* Update a web page without reloading the page
+* Request data from a server - after the page has loaded
+* Receive data from a server  - after the page has loaded
+* Send data to a server - in the background
+
+**1. HTTP GET**
+```
+function httpGet(theUrl)
+{
+    var xmlHttp = new XMLHttpRequest();
+    xmlHttp.open( "GET", theUrl, false ); // false for synchronous request
+    xmlHttp.send( null );
+    return xmlHttp.responseText;
+}
+```
+```
+function httpGetAsync(theUrl, callback)
+{
+    var xmlHttp = new XMLHttpRequest();
+    xmlHttp.onreadystatechange = function() { 
+        if (xmlHttp.readyState == 4 && xmlHttp.status == 200)
+            callback(xmlHttp.responseText);
+    }
+    xmlHttp.open("GET", theUrl, true); // true for asynchronous 
+    xmlHttp.send(null);
+}
+```
+```
+$.get(
+    "somepage.php",
+    {paramOne : 1, paramX : 'abc'},
+    function(data) {
+       alert('page content: ' + data);
+    }
+);
+```
+
+**2. HTTP POST**
+
+```
+var http = new XMLHttpRequest();
+var url = "get_data.php";
+var params = "lorem=ipsum&name=binny";
+http.open("POST", url, true);
+
+//Send the proper header information along with the request
+http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+http.onreadystatechange = function() {//Call a function when the state changes.
+    if(http.readyState == 4 && http.status == 200) {
+        alert(http.responseText);
+    }
+}
+http.send(params);
+```
+```
+$.post( "ajax/test.html", function( data ) {
+  $( ".result" ).html( data );
+});
+```
+```
+$.ajax({
+  type: "POST",
+  url: url,
+  data: data,
+  success: success,
+  dataType: dataType
+});
+```
