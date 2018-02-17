@@ -3,8 +3,12 @@
 2. link:https://github.com/PetarShopov/Knowledge/wiki/Scope-and-Closures[Scope and Closures]
 3. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
 4. link:https://github.com/PetarShopov/Knowledge/wiki/Event-Loop[Event Loop]
-5. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
-6. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
+5. link:https://github.com/PetarShopov/Knowledge/wiki/What-is-a-Pure-Function%3F[Pure Functions]
+6. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Callback-Functions[Callback Functions]
+7. link:https://github.com/PetarShopov/Knowledge/wiki/Promises[Promises]
+8. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax[HTTP, HTTPS, RESTful Services and AJAX]
+9. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
+10. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 
 ## Recommended Books and Articles
 1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
