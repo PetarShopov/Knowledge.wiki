@@ -167,4 +167,44 @@ Promise.all(itemPromises)
 ```
 Keep in mind, a failure (rejection or thrown exception) of any of the Promises in the array passed to `Promise.all()` will cause the Promise it returns to be rejected.
 
+Sometimes, we don't need to wait on all the Promises in our array; but we simply want to get the results of the first Promise in the array to fulfill. We can do this with `Promise.race()`, which, like `Promise.all()`, takes an array of promises; but unlike `Promise.all()` will fulfill its returned Promise as soon as the first Promise in that array fulfills.
 
+As an example, let's say we want to fetch JSON from a url to process. However, we don't want to wait forever if that url is slow to respond to our request. In that case, we just want to use a default value instead.
+
+We can accomplish this as follows:
+```
+// A Promise that times out after ms milliseconds
+function delay(ms) {  
+  return new Promise((resolve, reject) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+// Which ever Promise fulfills first is the result passed to our handler
+Promise.race([  
+  fetchJSON('http://www.api.com/profile/currentuser'),
+  delay(5000).then(() => { user: 'guest' })
+])
+.then(function(json) {
+   // this will be 'guest' if fetch takes longer than 5 sec.
+   console.log("user:", json.user);  
+})
+.catch(function(err) {
+  console.log("error:", err);
+});
+```
+With the `delay()` function above, we're simply returning a new Promise that resolves (fulfills) with no value, since we just care about the timing, after a given number of milliseconds. We then attach a handler to that returned Promise to just return our default user object.
+
+## ES6 Promises in Summary
+
+These are the basics of the ES6 Promise specification in a nutshell.
+
+1. Promises give us the ability to write asynchronous code in a synchronous fashion, with flat indentation and a single exception channel.
+2. Promises help us unify asynchronous APIs and allow us to wrap non-spec compliant Promise APIs or callback APIs with real Promises.
+3. Promises give us guarantees of no race conditions and immutability of the future value represented by the Promise (unlike callbacks and events).
+
+But, Promises aren't without some drawbacks as well:
+
+1. You can't cancel a Promise, once created it will begin execution. If you don't handle rejections or exceptions, they get swallowed.
+2. You can't determine the state of a Promise, ie whether it's pending, fulfilled or rejected. Or even determine where it is in it's processing while in pending state.
+3. If you want to use Promises for recurring values or events, there is a better mechanism/pattern for this scenario called streams.
