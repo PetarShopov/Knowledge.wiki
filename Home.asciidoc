@@ -16,6 +16,7 @@
 3. link:http://exploringjs.com/es2016-es2017/index.html[Exploring ES2016 and ES2017 (O`REILLY)]
 4. link:https://blog.sessionstack.com/tagged/tutorial[How JS works? Tutorials by Session Stack]
 5. link:https://github.com/getify/You-Dont-Know-JS[You don't know JS - tutorials]
+6. link:http://eloquentjavascript.net/3rd_edition/[Eloquent Javascript]
 
 
 
