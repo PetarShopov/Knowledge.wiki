@@ -98,7 +98,7 @@ let SimpleDate = (function() {
 ### Privacy with Weak Maps 
 
 Weak maps are also a new feature to JavaScript. We can store private object properties in key/value pairs using our instance as the key, and our class can capture those key/value maps in a closure.
-
+```
 let SimpleDate = (function() {
   let _years = new WeakMap();
   let _months = new WeakMap();
