@@ -13,6 +13,8 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Async-and-Await[Async and Await]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Generators,-Spread-and-Rest-Operators[ES6 Generators, Spread and Rest Operators]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Symbols[Metaprogramming - ES6 Symbols] 
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Web-Workers.-Service-Workers.[Web Workers. Service Workers.
+] 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax[HTTP, HTTPS, RESTful Services and AJAX]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
