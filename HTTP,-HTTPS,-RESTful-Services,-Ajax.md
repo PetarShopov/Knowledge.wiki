@@ -1,16 +1,49 @@
 ## HTTP and HTTPS
 
-Hyper Text Transfer Protocol Secure (HTTPS) is the secure version of HTTP, the protocol over which data is sent between your browser and the website that you are connected to. The 'S' at the end of HTTPS stands for 'Secure'. It means all communications between your browser and the website are encrypted.
+Hyper Text Transfer Protocol Secure (HTTPS) is the secure version of HTTP, the protocol over which data is sent between your browser and the website that you are connected to. The 'S' at the end of HTTPS stands for 'Secure'. It means all communications between your browser and the website are encrypted. HTTP defines methods to indicate the desired action to be performed on the identified resource.
 
-## RESTful Services
+**HTTP Request Methods:**
+
+* GET - Retrieve / load a resource
+* POST - Create / store a resource
+* PUT - Update a resource
+* DELETE - Delete (remove) a resource
+* PATCH - Update resource partially
+* HEAD - Retrieve the resource's headers
+
+## Rest and RESTful Services
 
 Representational state transfer (REST) is a style of software architecture. As described in a dissertation by Roy Fielding, REST is an "architectural style" that basically exploits the existing technology and protocols of the Web.
 
-RESTful is typically used to refer to web services implementing such an architecture.
+RESTful is typically used to refer to web services implementing such an architecture. Provides access to server-side resources via HTTP and REST.
+```
+Create a new post
+POST http://some-service.org/api/posts
+Get all posts / specific post
+GET http://some-service.org/api/posts
+GET http://some-service.org/api/posts/17
+Delete existing post
+DELETE http://some-service.org/api/posts/17
+Replace / modify existing post
+PUT / PATCH http://some-service.org/api/posts/17
+```
 
 ## Difference between REST and AJAX
 
 * AJAX basically refers to making asynchronous request in JavaScript, traditionally sending/receiving XML (although nowadays, JSON is often used instead of XML). So that's the technique you use on client-side.
+
+```
+Note: 
+1. AJAX == Asynchronous JavaScript And XML
+1.1. Technique for background loading of dynamic content / data
+1.2. Web pages / apps load data from the Web server and render it
+
+2. Two types of AJAX
+2.1. Partial page rendering
+- Load HTML fragment + show it in a <div>
+2.2. JSON service
+- Load JSON object and display it with JavaScript / jQuery
+```
 
 * REST is a concept for HTTP request exchange, so you're making RESTful request calls (e.g. 'get') against the REST-API you implemented on server side.
 
@@ -31,6 +64,16 @@ There are a lot of other nuances (Representational state transfer), but this is 
 So most modern AJAX calls are to RESTful APIs using JSON serialization. But REST APIs are also used by non-web-applications (e.g. mobile or desktop applications). Outside of the context of a web client, it’s not really referred to as AJAX, since the “asynchronous” part of AJAX is primarily to distinguish AJAX requests from page loads or form submissions that cause a page refresh.
 
 Finally, when you submit a question or answer to Quora, it’s AJAX but not a REST call. The main endpoint used seems to be /webnode2. That’s clearly not a very RESTful API design. Additionally, it looks to be a JSON-based RPC protocol.
+
+### Workflow: web server <-> web client
+
+1. HTTP request (initial page load)
+2. HTTP response (HTML page)
+3. UI Interaction
+4. AJAX request
+5. AJAX response (asynchronous) and Returns data as JSON to AJAX handler
+6. AJAX handler modify the page DOM
+7. Steps 3-6 repeats unlimited times.
 
 ## The XMLHttpRequest Object
 
