@@ -5,6 +5,8 @@ ECMAScript 6, also known as ECMAScript 2015, is the latest version of the ECMASc
 
 See the [ES6 standard](http://www.ecma-international.org/ecma-262/6.0/) for full specification of the ECMAScript 6 language.
 
+See a helpful [git repo](https://github.com/mbeaudru/modern-js-cheatsheet).
+
 ES6 includes the following new features:
 - [arrows](#arrows)
 - [classes](#classes)
