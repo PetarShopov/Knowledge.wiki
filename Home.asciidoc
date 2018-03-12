@@ -6,6 +6,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/This[This]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/New[New]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Event-Loop[Event Loop]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Features[ES6 Features]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Classes[ES6 Classes]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/What-is-a-Pure-Function%3F[Pure Functions]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JavaScript-Callback-Functions[Callback Functions]
