@@ -209,6 +209,7 @@ The Variable Object, also known as the activation object, contains all of the va
     // contains function arguments, inner variable and function declarations
 }
 ```
+
 ### Scope Chain
 
 In the creation phase of the execution context, the scope chain is created after the variable object. The scope chain itself contains the variable object. The Scope Chain is used to resolve variables. When asked to resolve a variable, JavaScript always starts at the innermost level of the code nest and keeps jumping back to the parent scope until it finds the variable or any other resource it is looking for. The scope chain can simply be defined as an object containing the variable object of its own execution context and all the other execution contexts of it parents, an object having a bunch of other objects.
@@ -217,6 +218,7 @@ In the creation phase of the execution context, the scope chain is created after
     // contains its own variable object and other variable objects of the parent execution contexts
 }
 ```
+
 ### The Execution Context Object
 
 The execution context can be represented as an abstract object like this:
@@ -442,6 +444,7 @@ var Module = (function () {
     }
 })();
 ```
+
 ## Immediately-Invoked Function Expression (IIFE)
 
 Another type of closure is the Immediately-Invoked Function Expression (IIFE). This is a self-invoked anonymous function called in the context of window, meaning that the value of this is set window. This exposes a single global interface to interact with. This is how it looks:
