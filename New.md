@@ -1,7 +1,7 @@
 # Normal Function Call
 
 To explain what `new` does, let’s start with just a normal function, called without `new`. We want to write a function that will create “person” objects. It’ll give these objects `name` and `age` properties based on parameters that it takes in.
-```
+```js
 function personFn(name, age) {
     var personObj = {};
     personObj.name = name;
@@ -17,7 +17,7 @@ Simple enough. We create an object, add the properties to it, and return it at t
 # New
 
 Let’s create a function that does the same thing, but we want it to be invoked using `new`. This function will create the same object as the one above. Common practice is to make functions that are meant to be invoked with `new` start with a capital letter. These functions are also referred to as **constructors**.
-```
+```js
 function PersonConstructor(name, age) {
     this.name = name;
     this.age = age;
@@ -28,7 +28,7 @@ var alex = new PersonConstructor('Alex', 30);
 Invoking `personFn` normally and invoking `PersonConstructor` with `new` both result in the same object being created. What’s going on?
 
 The `new` keyword invokes a function in a special way. It adds some implicit code that we don’t see. Let’s expand the above function to show everything that’s happening. The commented lines are pseudocode representing functionality that is implicitly added by the JS engine when using `new`.
-```
+```js
 function PersonConstructor(name, age) {
     // this = {};
     // this.__proto__ = PersonConstructor.prototype;
@@ -54,7 +54,7 @@ Let’s break it down. **new**:
 1. At the end of the function, returns this if there is no return statement in the function body.
 
 Let’s show that these statements are valid, one by one.
-```
+```js
 function Demo() {
     console.log(this);
     this.value = 5;
@@ -74,12 +74,12 @@ If you aren’t familiar with constructors or prototypes, don’t worry about it
 ## Calling a non-constructor with new
 
 What happens if we invoke a normal function like `personFn` using `new`? Nothing special. The same rules apply. in the case of `personFn`, we see nothing explicitly happening.
-```
+```js
 var alex = new personFn('Alex', 30);
 // -> { name: 'Alex', age: 30 }
 ```
 Why? Let’s add our implicit code in to `personFn`.
-```
+```js
 function personFn(name, age) {
     // this = {};
     // this.constructor = PersonConstructor;
