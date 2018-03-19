@@ -20,7 +20,7 @@ Let’s see how they each affect the context.
 ## Basic Function Call
 
 A basic function call is the simplest way of calling a function and is most likely the first thing a JavaScript developer learns in a `hello world` app. It looks as follow:
-```
+```js
 var name = 'John';
 
 function foo () {
@@ -31,12 +31,12 @@ foo(); // 'John'
 ```
 In this example, we simply called the function with `foo()`, from the global scope. Therefore, the function’s execution context (i.e. how it was called) is the global scope and `this` will point to the global scope. That is why `this.name` outputs `John`.
 
-That said, had we used strict mode by inserting `'use strict' at the top, `this` would have been `undefined` because accessing `this` when a function was called from the global scope is prohibited in strict mode. It is bad practice to access the global scope this way and the compiler assumes that it was not the developer’s intention to do so, and returns `undefined` to prevent side effects and nasty bugs.
+That said, had we used strict mode by inserting `use strict` at the top, `this` would have been `undefined` because accessing `this` when a function was called from the global scope is prohibited in strict mode. It is bad practice to access the global scope this way and the compiler assumes that it was not the developer’s intention to do so, and returns `undefined` to prevent side effects and nasty bugs.
 
 ## Implicit Binding
 
 The next possible way of calling a function is through implicit binding, which means with a context object. For instance, consider the following code:
-```
+```js
 const name = 'John';
 
 function foo () {
@@ -52,7 +52,7 @@ In this example, the function `foo` was called through `myObject.foo()`, which e
 ## Explicit Binding
 
 It is possible to call a function using the `call()` or `apply()` methods, which are very similar except for the parameters they take in. When a function is called through these, we are explicitly binding its execution context to an object. For instance:
-```
+```js
 const name = 'John';
 
 function foo () {
@@ -70,7 +70,7 @@ What `call()` (or `apply()`) does is explicitly tell the function what object to
 Feeding off of explicit bindings, there is a stronger way to hard bind which object is used as context, called hard binding. In the sample code above, the function `foo` can be called by any object using `foo.call()` and specifying the calling object. Sometimes, we need to prevent this from happening and ensure that `foo` is always called with the same context.
 
 In other words, we can write something like this:
-```
+```js
 const name = 'John';
 
 function foo () {
@@ -94,7 +94,7 @@ What we did here is prevent `foo` from being called with any context by hard bin
 That said, there is now a much easier way of achieving hard binding in JavaScript, thanks to the built-in function `bind()` introduced in ES5. To quote the MDN documentation, "the bind() method creates a new function that, when called, has its this keyword set to the provided value."
 
 Using `bind()`, the sample above can be rewritten as follow:
-```
+```js
 const name = 'John';
 
 function foo () {
@@ -124,7 +124,7 @@ In JavaScript, calling the `new` operator on a constructor, for instance new `Fo
 * If the constructor does not return its own object, then the new object is returned.
 
 Here’s what this looks like in code:
-```
+```js
 function Person (firstName, lastName) {
     this.firstName = firstName;
     this.lastName = lastName;
@@ -136,7 +136,7 @@ console.log(friend.firstName); // 'John'
 In the sample above, the newly created object from `new` is passed in as `this`, for which we set the first and last name, and then this new object is returned since the constructor does not return an object.
 
 However, if the constructor returned an object, then the newly created object would not be returned, as demonstrated here:
-```
+```js
 function Person (firstName, lastName) {
     this.firstName = firstName;
     this.lastName = lastName;
@@ -148,7 +148,7 @@ const friend = new Person('John', 'Doe');
 console.log(friend.firstName); // 'Oscar'
 ```
 
-###What Takes Precedence?
+### What Takes Precedence?
 
 We just covered many ways of calling a function and they all affect what the context is differently. In a situation where more than one of them is applied, what actually takes precedence? How can we identify what the context is if both explicit binding and hard binding are used?
 
@@ -176,7 +176,7 @@ Also, do not forget that arrow functions in ES6 are an exception to this rule an
 
 **5. QUIZ**
 * **What is the value of `this` at line A? Why?**
-```
+```js
 <script type="text/javascript">
 if (true) {
     // Line A
@@ -186,7 +186,7 @@ if (true) {
 -> `window`. Line A is evaluated in the initial global execution context.
 
 * **What is the value of `this` at line B when `obj.staticFunction()` is executed? Why?**
-```
+```js
 <script type="text/javascript">
 var obj = {
     someData: "a string"
@@ -204,7 +204,7 @@ obj.staticFunction();
 -> `obj`. When calling a function on an object, ThisBinding is set to the object.
 
 * **What is the value of `this` at line C? Why?**
-```
+```js
 <script type="text/javascript">
 var obj = {
     myMethod : function () {
@@ -218,7 +218,7 @@ myFun();
 -> `window`. In this example, the JavaScript interpreter enters function code, but because `myFun/obj.myMethod` is not called on an object, ThisBinding is set to `window`. This is different from Python, in which accessing a method (`obj.myMethod`) creates a bound method object.
 
 * **What is the value of `this` at line D? Why?**
-```
+```js
 <script type="text/javascript">
 function myFun() {
     // Line D
@@ -234,7 +234,7 @@ obj.myMethod();
 -> `window`. This one was tricky. When evaluating the eval code, `this` is `obj`. However, in the eval code, `myFun` is not called on an object, so ThisBinding is set to `window` for the call.
 
 * **What is the value of `this` at line E?**
-```
+```js
 <script type="text/javascript">
 function myFun() {
     // Line E
