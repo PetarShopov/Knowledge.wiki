@@ -5,7 +5,7 @@ Inheritance refers to an object’s ability to access methods and other properti
 # Object, Array, and Function
 
 JavaScript gives us access to three global functions: `Object`, `Array`, and `Function`. Yes, these are all functions.
-```
+```js
 console.log(Object); // -> ƒ Object() { [native code] }
 console.log(Array); // -> ƒ Array() { [native code] }
 console.log(Function); // -> ƒ Function() { [native code] }
@@ -23,7 +23,7 @@ All JavaScript objects have a prototype. Browsers implement prototypes through t
 Functions also have a `prototype` property. This is distinct from their `__proto__` property. This makes discussion rather confusing, so I’ll spell out the syntax I’ll be using. When I refer to a prototype and the word “prototype” isn’t highlighted grey, I’m referring to the `__proto__` property. When I use prototype in grey, I’m talking about a function’s `prototype` property.
 
 If we were to log the prototype of an object in Chrome, this is what we’d see.
-```
+```js
 var obj = {};
 console.log(obj.__proto__);
 // -> {constructor: ƒ, __defineGetter__: ƒ, …}
@@ -46,7 +46,7 @@ It wouldn’t find it and would then jump to its `__proto__` object which is equ
 This is called the prototype chain. It’s normally described as a chain going downwards, with `null` at the very top and the object we’re using at the bottom.
 
 When performing a lookup, the engine will traverse up the chain looking for the property and return the first one it finds, or `undefined` if it’s not present in the prototype chain.
-```
+```js
 __proto__ === null
 |
 |
@@ -56,14 +56,14 @@ __proto__ === Object.prototype
 { object literal }
 ```
 This can be demonstrated. Here we’re going to work with `__proto__` directly for the purpose of demonstration. Again, don’t ever do it.
-```
+```js
 var obj = {};
 obj.__proto__.testValue = 'Hello!';
 console.log(obj); // -> {}
 console.log(obj.testValue); // -> Hello!
 ```
 This prototype chain is depicted below.
-```
+```js
 __proto__ === null
 |
 |
@@ -77,7 +77,7 @@ When we log `obj`, we get an empty object because the property `testValue` isn�
 # hasOwnProperty
 
 There’s a method available on objects called `hasOwnProperty`. It’ll return true or false based on whether the object itself contains the property being tested. Testing for `__proto__`, however, will ALWAYS return `false`.
-```
+```js
 var obj = {};
 obj.__proto__.testValue = 'Hello!';
 console.log(obj.hasOwnProperty('testValue'));
@@ -89,7 +89,7 @@ console.log(obj.__proto__.hasOwnProperty('testValue'));
 # Function prototypes
 
 As mentioned, functions all have a prototype property distinct from their __proto__ property. It’s an object. A function’s prototype's `__proto__` property is equal to `Object.prototype`. In other words:
-```
+```js
 function fn() {}
 console.log(fn.prototype.__proto__ === Object.prototype);
 // -> true
@@ -106,7 +106,7 @@ A function’s `prototype` property shows its usefulness in object oriented prog
 * The __proto__ of Object.prototype is null
 
 This lets us assemble the following prototype chain.
-```
+```js
 function Fn() {}
 var obj = new Fn();
 console.log(obj.__proto__ === Fn.prototype);
@@ -117,7 +117,7 @@ console.log(obj.__proto__.__proto__.__proto__ === null);
 // -> true
 ```
 Visually drawn:
-```
+```js
 __proto__ === null
 |
 |             
@@ -133,7 +133,7 @@ obj
 # Implementing Inheritance
 
 We can work with a function’s prototype `property` directly and safely. By placing methods and other properties on a function’s `prototype`, we enable all objects created by that function (using `new`) to access those properties through inheritance.
-```
+```js
 function Fn() {}
 Fn.prototype.print = function() {
     console.log("Calling Fn.prototype's print method");
@@ -142,7 +142,7 @@ var obj = new Fn();
 obj.print(); // -> Calling Fn.prototype's print method
 ```
 You might be wondering what the point of this is. We can just attach this method inside the constructing function itself, like this.
-```
+```js
 function Fn() {
     this.print = function() {
         console.log("Calling the object's print method");
@@ -164,7 +164,7 @@ One method is not a big deal. Large programs, however, often have tens of method
 If this needs to happen multiple times, this will cause noticeable speed and memory issues. Compare this to having a total of 20 functions and giving each object the ability to use the same functions through the prototype chain. Much more scalable.
 
 Using `console.time` and `console.timeEnd`, we can directly show the difference in how long it takes. Here’s the time difference of creating 2 million objects with functions directly on them vs. on the prototype. We’re storing all the objects in an array.
-```
+```js
 function ExampleFn() {
 	this.print = function() {
 		console.log("Calling print!")
@@ -178,7 +178,7 @@ for (let i = 0; i < 2000000; i++) {
 }
 console.timeEnd('x') -> x: 1151.98
 ```
-```
+```js
 function ExampleFn() {
 }
 ExampleFn.prototype.print = function() {
@@ -197,7 +197,7 @@ As we can see, putting the print method on the prototype takes about half the ti
 # __proto__ of Literals
 
 As mentioned, an object’s `__proto__` is equal to the `prototype` of the function that created the object. This rule applies to literals also. Remember that object literals come from `Object`, arrays come from `Array`, and functions come from `Function`.
-```
+```js
 var obj = {};
 var arr = [];
 function fn() {}
@@ -212,13 +212,13 @@ The end of the `__proto__` chain of both `Array` and `Function` is equal to `Obj
 # Constructor
 
 We’ve thrown the word constructor around a few times. Let’s explain what it is. Every function’s `prototype` has a `constructor` property on it that points back to the function itself. This is something the engine does for every function.
-```
+```js
 function Fn() {}
 console.log(Fn.prototype.constructor === Fn);
 // -> true
 ```
 An object created by running new `Fn()` will have its `__proto__` equal to `Fn.prototype`. So if we were to attempt to log the `constructor` property of that object, the engine would give us `Fn` through its lookup process.
-```
+```js
 function Fn() {}
 var obj = new Fn();
 console.log(obj.constructor); // -> ƒ Fn(){}
@@ -227,7 +227,7 @@ console.log(obj.constructor); // -> ƒ Fn(){}
 ### Why it’s Useful
 
 The `constructor` property on an object is useful because it can tell us how an object was created. Logging the `constructor` property directly on an object will tell us exactly which function created our object.
-```
+```js
 function Fn() {};
 var normalObj = {};
 var fnObj = new Fn();
@@ -240,7 +240,7 @@ console.log(fnObj.constructor);
 # Object.create
 
 There’s a way to set the prototype of an object manually. `Object.create`. This function will take in an object as a parameter. It’ll return a brand new object whose `__proto__` property is equal to the object that was passed in.
-```
+```js
 var prototypeObj = {
     testValue: 'Hello!'
 };
@@ -258,4 +258,9 @@ In short, inheritance in JavaScript is implemented through the prototype chain. 
 
 Functions have a `prototype` property in addition to the `__proto__` property. When using a constructor function with `new`, it’s good practice to place methods on the function’s `prototype` instead of on the object itself. The returned object’s `__proto__` will be equal to the function’s `prototype` so it will inherit all methods on the function’s `prototype`. This prevents unnecessary memory usage and improves speed.
 
+`__proto__` is the actual object that is used in the lookup chain to resolve methods, etc. `prototype` is the object that is used to build `__proto__` when you create an object with `new`:
+```js
+( new Foo ).__proto__ === Foo.prototype
+( new Foo ).prototype === undefined
+```
 We can check if an object has its own property by using the `hasOwnProperty` method. We can manually set up inheritance by using `Object.create`.
