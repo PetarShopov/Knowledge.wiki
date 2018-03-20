@@ -18,7 +18,7 @@ So what is the event loop after all?
 The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
 
 Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
-```
+```js
 console.log('Hi');
 setTimeout(function cb1() { 
     console.log('cb1');
@@ -64,7 +64,7 @@ I’ve already mentioned that JavaScript is single-threaded in the same executio
 
 The first one option is pseudo-parallelism based on setTimeout function. Its main idea is to unblock user interaction with the interface, but, at the same time, execute logic that is needed to be executed. This approach is based on breaking execution into parts. The following code demonstrates an implementation of this approach.
 
-```
+```js
 function appendResult(result) {
     var div = document.createElement('div');
     div.innerText = result;
@@ -97,7 +97,7 @@ The second option is to use WebWorkers. WebWorkers represent the concept of para
 * There are no window, document and parent objects inside the worker.
  
 All these limitations are added to block any possibility of changing the DOM, which isn’t thread-safe, from inside the workers. The main usage of workers is for heavy background calculations. The following example shows how to use a worker for π calculation:
-```
+```js
 // Some magic to run function as WebWorker
 var workerBlob = new Blob(["(" + worker.toString() + ")()"], { type: 'text/javascript' }),
     workerInstance;
@@ -130,7 +130,7 @@ function worker() {
     };
 }
 ```
-f you need to process a big amount of data or to make some heavy calculations and there is no need to support the old versions of browsers, then I would recommend you to use **WebWorkers**, because of their performance and real implementation of parallelism. But, if you just need to handle a collection of objects and you can sacrifice some time to unlock interface for user interaction, then you can use pseudo-parallelism based on **setTimeout**.
+If you need to process a big amount of data or to make some heavy calculations and there is no need to support the old versions of browsers, then I would recommend you to use **WebWorkers**, because of their performance and real implementation of parallelism. But, if you just need to handle a collection of objects and you can sacrifice some time to unlock interface for user interaction, then you can use pseudo-parallelism based on **setTimeout**.
 
 ## Conclusion
 
