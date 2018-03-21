@@ -22,6 +22,11 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Must-Know-Questions[Must know questions]
 
+## Architecture 
+
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Flux-Architecture[Flux]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Redux-Architecture[Redux]
+
 ## Recommended Books and Articles
 1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
 1. link:http://exploringjs.com/es6/index.html[Exploring ES6 (O`REILLY)]
