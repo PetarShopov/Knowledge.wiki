@@ -10,7 +10,7 @@ If a variable is declared outside all functions or curly braces (`{}`), it is sa
 
 Once you've declared a global variable, you can use that variable anywhere in your code, even in functions.
 
-```
+```js
 const hello = 'Hello CSS-Tricks Reader!'
 
 function sayHello () {
@@ -22,7 +22,7 @@ sayHello() // 'Hello CSS-Tricks Reader!'
 ```
 Although you can declare variables in the global scope, it is advised not to. This is because there is a chance of naming collisions, where two or more variables are named the same. If you declared your variables with `const` or `let`, you would receive an error whenever you a name collision happens. This is undesirable.
 
-```
+```js
 // Don't do this!
 let thing = 'something'
 let thing = 'something else' // Error, thing has already been declared
@@ -30,7 +30,7 @@ let thing = 'something else' // Error, thing has already been declared
 
 If you declare your variables with `var`, your second variable overwrites the first one after it is declared. This also undesirable as you make your code hard to debug.
 
-```
+```js
 // Don't do this!
 var thing = 'something'
 var thing = 'something else' // perhaps somewhere totally different in your code
@@ -52,7 +52,7 @@ Let's talk about function scopes first.
 When you declare a variable in a function, you can access this variable only within the function. You can't get this variable once you get out of it.
 
 In the example below, the variable `hello` is in the `sayHello` scope:
-```
+```js
 function sayHello () {
   const hello = 'Hello CSS-Tricks Reader!'
   console.log(hello)
@@ -68,7 +68,7 @@ When you declare a variable with `const` or `let` within a curly brace (`{}`), y
 
 In the example below, you can see that `hello` is scoped to the curly brace:
 
-```
+```js
 {
   const hello = 'Hello CSS-Tricks Reader!'
   console.log(hello) // 'Hello CSS-Tricks Reader!'
@@ -83,7 +83,7 @@ The block scope is a subset of a function scope since functions need to be decla
 
 Functions, when declared with a function declaration, are always hoisted to the top of the current scope. So, these two are equivalent:
 
-```
+```js
 // This is the same as the one below
 sayHello()
 function sayHello () {
@@ -97,7 +97,7 @@ function sayHello () {
 sayHello()
 ```
 When declared with a function expression, functions are not hoisted to the top of the current scope.
-```
+```js
 sayHello() // Error, sayHello is not defined
 const sayHello = function () {
   console.log(aFunction)
@@ -110,7 +110,7 @@ Because of these two variations, function hoisting can potentially be confusing,
 Functions do not have access to each other's scopes when you define them separately, even though one function may be used in another.
 
 In this example below, `second` does not have access to `firstFunctionVariable`.
-```
+```js
 function first () {
   const firstFunctionVariable = `I'm part of first`
 }
@@ -126,7 +126,7 @@ function second () {
 When a function is defined in another function, the inner function has access to the outer function's variables. This behavior is called *lexical scoping*.
 
 However, the outer function does not have access to the inner function's variables.
-```
+```js
 function outerFunction () {
   const outer = `I'm the outer function!`
 
@@ -145,7 +145,7 @@ After understanding everything about scopes so far, you're well primed to figure
 # Context
 
 Many developers often confuse scope and context as if they equally refer to the same concepts. But `this` is not the case. Scope is what we discussed above and Context is used to refer to the value of `this` in some particular part of your code. Scope refers to the visibility of variables and context refers to the value of this in the same scope. We can also change the context using function methods, which we will discuss later. In the global scope context is always the Window object.
-```
+```js
 // logs: Window {speechSynthesis: SpeechSynthesis, caches: CacheStorage, localStorage: Storage…}
 console.log(this);
 
@@ -157,7 +157,7 @@ function logFunction() {
 logFunction(); 
 ```
 If scope is in the method of an object, context will be the object the method is part of.
-```
+```js
 class User {
     logName() {
         console.log(this);
@@ -168,7 +168,7 @@ class User {
 ```
 (new User).logName() is a short way of storing your object in a variable and then calling the logName function on it. Here, you don't need to create a new variable.
 One thing you'll notice is that the value of context behaves differently if you call your functions using the `new` keyword. The context will then be set to the instance of the called function. Consider one of the examples above with the function called with the `new` keyword.
-```
+```js
 function logFunction() {
     console.log(this);
 }
@@ -204,7 +204,7 @@ The first phase that is the creation phase is present when a function is called 
 ### Variable Object
 
 The Variable Object, also known as the activation object, contains all of the variables, functions and other declarations that are defined in a particular branch of the execution context. When a function is called, the interpreter scans it for all resources including function arguments, variables, and other declarations. Everything, when packed into a single object, becomes the the Variable Object.
-```
+```js
 'variableObject': {
     // contains function arguments, inner variable and function declarations
 }
@@ -213,7 +213,7 @@ The Variable Object, also known as the activation object, contains all of the va
 ### Scope Chain
 
 In the creation phase of the execution context, the scope chain is created after the variable object. The scope chain itself contains the variable object. The Scope Chain is used to resolve variables. When asked to resolve a variable, JavaScript always starts at the innermost level of the code nest and keeps jumping back to the parent scope until it finds the variable or any other resource it is looking for. The scope chain can simply be defined as an object containing the variable object of its own execution context and all the other execution contexts of it parents, an object having a bunch of other objects.
-```
+```js
 'scopeChain': {
     // contains its own variable object and other variable objects of the parent execution contexts
 }
@@ -222,7 +222,7 @@ In the creation phase of the execution context, the scope chain is created after
 ### The Execution Context Object
 
 The execution context can be represented as an abstract object like this:
-```
+```js
 executionContextObject = {
     'scopeChain': {}, // contains its own variableObject and other variableObject of the parent execution contexts
     'variableObject': {}, // contains function arguments, inner variable and function declarations
@@ -237,7 +237,7 @@ In the second phase of the execution context, that is the code execution phase, 
 ## Lexical Scope
 
 Lexical Scope means that in a nested group of functions, the inner functions have access to the variables and other resources of their parent scope. This means that the child functions are lexically bound to the execution context of their parents. Lexical scope is sometimes also referred to as Static Scope.
-```
+```js
 function grandfather() {
     var name = 'Hammad';
     // likes is not accessible here
@@ -256,8 +256,8 @@ The thing you will notice about lexical scope is that it works forward, meaning 
 
 # Closures
 
-Whenever you create a function within another function, you have created a closure. The inner function is the closure. This closure is usually returned so you can use the outer function's variables at a later time. A closure is an inner function that has access to the outer (enclosing) function's variables—scope chain. The closure has three scope chains: it has access to its own scope (variables defined between its curly brackets), it has access to the outer function's variables, and it has access to the global variables.
-```
+Whenever you create a function within another function, you have created a closure. The inner function is the closure. This closure is usually returned so you can use the outer function's variables at a later time. Closure is an inner function that has access to the parent(outer, enclosing) function’s variables — scope chain, even after the parent function has executed. The closure has three scope chains: it has access to its own scope (variables defined between its curly brackets), it has access to the outer function's variables, and it has access to the global variables.
+```js
 function outerFunction () {
   const outer = `I see the outer variable!`
 
@@ -271,7 +271,7 @@ function outerFunction () {
 outerFunction()() // I see the outer variable!
 ```
 Since the inner function is returned, you can also shorten the code a little by writing a return statement while declaring the function.
-```
+```js
 function outerFunction () {
   const outer = `I see the outer variable!`
 
@@ -290,7 +290,7 @@ Since closures have access to the variables in the outer function, they are usua
 ## Controlling side effects with closures
 
 Side effects happen when you do something in aside from returning a value from a function. Many things can be side effects, like an Ajax request, a timeout or even a `console.log` statement:
-```
+```js
 function (x) {
   console.log('A console.log is a side effect!')
 }
@@ -300,7 +300,7 @@ When you use closures to control side effects, you're usually concerned with one
 Let's go through this with an example to make things clearer.
 
 Let's say you want to make a cake for your friend's birthday. This cake would take a second to make, so you wrote a function that logs `made a cake` after one second.
-```
+```js
 function makeCake() {
   setTimeout(_ => console.log(`Made a cake`), 1000)
 }
@@ -308,13 +308,13 @@ function makeCake() {
 As you can see, this cake making function has a side effect: a timeout.
 
 Let's further say you want your friend to choose a flavor for the cake. To do so, you can write add a flavor to your `makeCake` function.
-```
+```js
 function makeCake(flavor) {
   setTimeout(_ => console.log(`Made a ${flavor} cake!`, 1000))
 }
 ```
 When you run the function, notice the cake gets made immediately after one second.
-```
+```js
 makeCake('banana')
 // Made a banana cake!
 ```
@@ -323,7 +323,7 @@ The problem here is that you don't want to make the cake immediately after knowi
 To solve this problem, you can write a `prepareCake` function that stores your flavor. Then, return the `makeCake` closure within `prepareCake`.
 
 From this point on, you can call the returned function whenever you want to, and the cake will be made within a second.
-```
+```js
 function prepareCake (flavor) {
   return function () {
     setTimeout(_ => console.log(`Made a ${flavor} cake!`, 1000))
@@ -343,7 +343,7 @@ That's how closures are used to reduce side effects – you create a function th
 As you know by now, variables created in a function cannot be accessed outside the function. Since they can't be accessed, they are also called private variables.
 
 However, sometimes you need to access such a private variable. You can do so with the help of closures.
-```
+```js
 function secret (secretCode) {
   return {
     saySecretCode () {
@@ -365,7 +365,7 @@ Chrome and Firefox's DevTools make it simple for you to debug variables you can 
 The first way is to add the `debugger` keyword in your code. This causes JavaScript execution in browsers to pause so you can debug.
 
 Here's an example with the `prepareCake`: 
-```
+```js
 function prepareCake (flavor) {
   // Adding debugger
   debugger
@@ -381,7 +381,7 @@ If you open your DevTools and navigate to the Sources tab in Chrome (or Debugger
 *screenshot*
 
 You can also shift the `debugger` keyword into the closure. Notice how the scope variables changes this time:
-```
+```js
 function prepareCake (flavor) {
   return function () {
     // Adding debugger
@@ -402,7 +402,7 @@ The second way to use this debugging functionality is to add a breakpoint to you
 # Public and Private Scope
 
 In many other programming languages, you can set the visibility of properties and methods of classes using public, private and protected scopes.Encapsulating functions from the public (global) scope saves them from vulnerable attacks. But in JavaScript, there is no such thing as public or private scope. However, we can emulate this feature using closures. To keep everything separate from the global we must first encapsulate our functions within a function like this:
-```
+```js
 (function () {
   // private scope
 })();
@@ -412,7 +412,7 @@ The parenthesis at the end of the function tells the interpreter to execute it a
 ## The Module Pattern
 
 The Module Pattern looks like this:
-```
+```js
 var Module = (function() {
     function privateMethod() {
         // do something
@@ -426,12 +426,12 @@ var Module = (function() {
 })();
 ```
 The return statement of the Module contains our public functions. The private functions are just those that are not returned. Not returning functions makes them inaccessible outside of the Module namespace. But our public functions can access our private functions which make them handy for helper functions, AJAX calls, and other things.
-```
+```js
 Module.publicMethod(); // works
 Module.privateMethod(); // Uncaught ReferenceError: privateMethod is not defined
 ```
 One convention is to begin private functions with an underscore, and returning an anonymous object containing our public functions. This makes them easy to manage in a long object. This is how it looks:
-```
+```js
 var Module = (function () {
     function _privateMethod() {
         // do something
@@ -448,7 +448,7 @@ var Module = (function () {
 ## Immediately-Invoked Function Expression (IIFE)
 
 Another type of closure is the Immediately-Invoked Function Expression (IIFE). This is a self-invoked anonymous function called in the context of window, meaning that the value of this is set window. This exposes a single global interface to interact with. This is how it looks:
-```
+```js
 (function(window) {
     // do anything
 })(this);
@@ -457,7 +457,7 @@ Another type of closure is the Immediately-Invoked Function Expression (IIFE). T
 # Changing Context with .call(), .apply() and .bind()
 
 Call and Apply functions are used to change the context while calling a function. This gives you incredible programming capabilities (and some ultimate powers to Rule The World). To use the call or apply function, you just need to call it on the function instead of invoking the function using a pair of parenthesis and pass the context as the first argument. The function's own arguments can be passed after the context.
-```
+```js
 function hello() {
     // do something...
 }
@@ -467,7 +467,7 @@ hello.call(context); // here you can pass the context(value of this) as the firs
 hello.apply(context); // here you can pass the context(value of this) as the first argument
 ```
 The difference between .call() and .apply() is that in Call, you pass the rest of the arguments as a list separated by a comma while apply allows you to pass the arguments in an array.
-```
+```js
 function introduce(name, interest) {
     console.log('Hi! I\'m '+ name +' and I like '+ interest +'.');
     console.log('The value of this is '+ this +'.')
@@ -488,7 +488,7 @@ introduce.apply('Hi', ['Bruce Wayne', 'businesses']); // pass the arguments in a
 Call is slightly faster in performance than Apply.
 
 The following example takes a list of items in the document and logs them to the console one by one.
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -542,7 +542,7 @@ Objects can have methods, likewise functions being objects can also have methods
 Function.prototype.toString() returns a string representation of the source code of the function.
 
 Till now, we have discussed `.call()`, `.apply()`, and `toString()`. Unlike Call and Apply, Bind doesn't itself call the function, it can only be used to bind the value of context and other arguments before calling the function. Using Bind in one of the examples from above:
-```
+```js
 (function introduce(name, interest) {
     console.log('Hi! I\'m '+ name +' and I like '+ interest +'.');
     console.log('The value of this is '+ this +'.')
@@ -561,7 +561,7 @@ All variable declarations are hoisted (lifted and declared) to the top of the fu
 It is important to know that only variable declarations are hoisted to the top, not variable initialization or assignments (when the variable is assigned a value).
 
 Variable Hoisting Example:
-```
+```js
 function showName () {
 console.log ("First Name: " + name);
 ​var name = "Ford";
@@ -591,7 +591,7 @@ console.log ("Last Name: " + name); // Last Name: Ford​
 
 Both function declaration and variable declarations are hoisted to the top of the containing scope. And function declaration takes precedence over variable declarations (but not over variable assignment). As is noted above, variable assignment is not hoisted, and neither is function assignment. As a reminder, this is a function assignment: var myFunction = function () {}.
 Here is a basic example to demonstrate:
-```
+```js
 // Both the variable and the function are named myName​
 ​var myName; 
 ​function myName () {
@@ -601,7 +601,7 @@ console.log ("Rich");
 ​// The function declaration overrides the variable name​
 console.log(typeof myName); // function
 ```
-```
+```js
 // But in this example, the variable assignment overrides the function declaration​
 ​var myName = "Richard"; // This is the variable assignment (initialization) that overrides the function declaration.​
 ​
@@ -612,7 +612,7 @@ console.log ("Rich");
 console.log(typeof myName); // string 
 ```
 It is important to note that function expressions, such as the example below, are not hoisted.
-```
+```js
 var myName = function () {
 console.log ("Rich");
 } 
