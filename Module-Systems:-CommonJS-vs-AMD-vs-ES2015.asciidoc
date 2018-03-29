@@ -23,7 +23,7 @@ Encapsulation is essential to prevent conflicts and ease development.
 When it comes to dependencies, in traditional client-side JavaScript development, they are implicit. In other words, it is the job of the developer to make sure dependencies are satisfied at the point any block of code is executed. Developers also need to make sure dependencies are satisfied in the right order (a requirement of certain libraries).
 
 The following example is part of Backbone.js's examples. Scripts are manually loaded in the correct order:
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -52,7 +52,7 @@ JavaScript module systems attempt to deal with these problems and others. They w
 # An Ad-Hoc Solution: The Revealing Module Pattern
 
 Most module systems are relatively recent. Before they were available, a particular programming pattern started getting used in more and more JavaScript code: the revealing module pattern.
-```
+```js
 var myRevealingModule = (function () {
     var privateVar = "Ben Cherry",
         publicVar = "Hey there!";
@@ -89,6 +89,7 @@ This pattern has been in use for quite some time in JavaScript projects and deal
 ### PROS
 * Simple enough to be implemented anywhere (no libraries, no language support required).
 * Multiple modules can be defined in a single file.
+
 ### CONS
 * No way to programmatically import modules (except by using eval).
 * Dependencies need to be handled manually.
@@ -99,7 +100,7 @@ This pattern has been in use for quite some time in JavaScript projects and deal
 # CommonJS
 
 CommonJS is a project that aims to define a series of specifications to help in the development of server-side JavaScript applications. One of the areas the CommonJS team attempts to address are modules. Node.js developers originally intended to follow the CommonJS specification but later decided against it. When it comes to modules, Node.js's implementation is very influenced by it:
-```
+```js
 // In circle.js
 const PI = Math.PI;
 
@@ -114,7 +115,7 @@ console.log( `The area of a circle of radius 4 is ${circle.area(4)}`);
 There are abstractions on top of Node.js's module system in the form of libraries that bridge the gap between Node.js's modules and CommonJS. For the purposes of this post, we will only show the basic features which are mostly the same.
 
 In both Node's and CommonJS's modules there are essentially two elements to interact with the module system: `require` and `exports`. `require` is a function that can be used to import symbols from another module to the current scope. The parameter passed to `require` is the id of the module. In Node's implementation, it is the name of the module inside the `node_modules` directory (or, if it is not inside that directory, the path to it). `exports` is a special object: anything put in it will get exported as a public element. Names for fields are preserved. A peculiar difference between Node and CommonJS arises in the form of the `module.exports` object. In Node, `module.exports` is the real special object that gets exported, while `exports` is just a variable that gets bound by default to `module.exports`. CommonJS, on the other hand, has no `module.exports` object. The practical implication is that in Node it is not possible to export a fully pre-constructed object without going through `module.exports`:
-```
+```js
 // This won't work, replacing exports entirely breaks the binding to
 // modules.exports.
 exports =  (width) => {
@@ -137,6 +138,7 @@ CommonJS modules were designed with server development in mind. Naturally, the A
 * Dependency management is integrated: modules require other modules and get loaded in the needed order.
 require can be called anywhere: modules can be loaded programmatically.
 * Circular dependencies are supported.
+
 ### CONS
 * Synchronous API makes it not suitable for certain uses (client-side).
 * One file per module.
@@ -152,7 +154,7 @@ For the client there are currently two popular options: webpack and browserify. 
 # Asynchronous Module Definition (AMD)
 
 AMD was born out of a group of developers that were displeased with the direction adopted by CommonJS. In fact, AMD was split from CommonJS early in its development. The main difference between AMD and CommonJS lies in its support for asynchronous module loading.
-```
+```js
 //Calling define with a dependency array and a factory function
 define(['dep1', 'dep2'], function (dep1, dep2) {
 
@@ -178,6 +180,7 @@ Asynchronous loading is made possible by using JavaScript's traditional closure 
 * Modules can be split in multiple files if necessary.
 * Constructor functions are supported.
 * Plugin support (custom loading steps).
+
 ### CONS
 * Slightly more complex syntactically.
 * Loader libraries are required unless transpiled.
@@ -191,7 +194,7 @@ Using require.js is pretty straightforward: include the library in your HTML fil
 # ES2015 Modules
 
 Fortunately, the ECMA team behind the standardization of JavaScript decided to tackle the issue of modules. The result can be seen in the latest release of the JavaScript standard: ECMAScript 2015 (previously known as ECMAScript 6). The result is syntactically pleasing and compatible with both synchronous and asynchronous modes of operation.
-```
+```js
 //------ lib.js ------
 export const sqrt = Math.sqrt;
 export function square(x) {
@@ -209,7 +212,7 @@ console.log(diag(4, 3)); // 5
 The `import` directive can be used to bring modules into the namespace. This directive, in contrast with `require` and `define` is not dynamic (i.e. it cannot be called at any place). The `export` directive, on the other hand, can be used to explicitly make elements public.
 
 The static nature of the `import` and `export` directive allows static analyzers to build a full tree of dependencies without running code. ES2015 does not support dynamic loading of modules, but a draft specification does:
-```
+```js
 System.import('some_module')
       .then(some_module => {
           // Use some_module
@@ -229,6 +232,7 @@ Update (Feb 2017): there is a now a specification for dynamic loading of modules
 * Support for static analysis tools.
 * Integrated in the language (eventually supported everywhere, no need for libraries).
 * Circular dependencies supported.
+
 ### CONS
 * Still not supported everywhere.
 
@@ -239,7 +243,7 @@ Unfortunately none of the major JavaScript runtimes support ES2015 modules in th
 # The All-in-One Solution: System.js
 
 You may find yourself trying to move away from legacy code using one module system. Or you may want to make sure whatever happens, the solution you picked will still work. Enter System.js: a universal module loader that supports CommonJS, AMD and ES2015 modules. It can work in tandem with transpilers such as Babel or Traceur and can support Node and IE8+ environments. Using it is a matter of loading System.js in your code and then pointing it to your base URL:
-```
+```js
 <script src="system.js"></script>
 <script>
 // set our baseURL reference path
