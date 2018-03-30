@@ -428,3 +428,4 @@ router.get('/profile', function(req, res, next) {
 
 module.exports = router;
 ```
+[More info](https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)
