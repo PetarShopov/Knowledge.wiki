@@ -122,4 +122,47 @@ console.log(Math.max(...values)); // 100
 let dateInfo = [2016, 2, 27];
 console.log(new Date(...dateInfo)); // Sun Mar 27 2016
 ```
+**New Stuffs**
+```js
+// Rest properties for object destructuring assignment:
+const person = {
+    firstName: 'Sebastian',
+    lastName: 'Markbåge',
+    country: 'USA',
+    state: 'CA',
+};
+const { firstName, lastName, ...rest } = person;
+console.log(firstName); // Sebastian
+console.log(lastName); // Markbåge
+console.log(rest); // { country: 'USA', state: 'CA' }
 
+// Spread properties for object literals:
+const personCopy = { firstName, lastName, ...rest };
+console.log(personCopy);
+// { firstName: 'Sebastian', lastName: 'Markbåge', country: 'USA', state: 'CA' }
+```
+Spread properties offer a more elegant alternative to Object.assign() in many situations:
+```js
+// Shallow-clone an object:
+const data = { x: 42, y: 27, label: 'Treasure' };
+// The old way:
+const clone1 = Object.assign({}, data);
+// The new way:
+const clone2 = { ...data };
+// Either results in:
+// { x: 42, y: 27, label: 'Treasure' }
+
+// Merge two objects:
+const defaultSettings = { logWarnings: false, logErrors: false };
+const userSettings = { logErrors: true };
+// The old way:
+const settings1 = Object.assign({}, defaultSettings, userSettings);
+// The new way:
+const settings2 = { ...defaultSettings, ...userSettings };
+// Either results in:
+// { logWarnings: false, logErrors: true }
+```
+However, there are some subtle differences in how spreading handles setters:
+
+1. `Object.assign()` triggers setters; spread doesn’t.
+1. You can stop `Object.assign()` from creating own properties via inherited read-only properties, but not the spread operator.
