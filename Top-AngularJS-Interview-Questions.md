@@ -486,8 +486,68 @@ The interceptor is a factory that are registered in $httpProvider. There are 2 t
 
 ### 60. How would you programatically change or adapt the template of a directive before it is executed and transformed?
 
+The candidate should use the compile function. The compile function gives access to the directive’s template before transclusion occurs and templates are transformed, so changes can safely be made to DOM elements. This is very useful for cases where the DOM needs to be constructed based on runtime directive parameters.
 
+### 61. How would you validate a text input field for a twitter username, including the @ symbol?
 
+The developer should use the ngPatterndirective to perform a regex match that matches Twitter usernames. The same principal can be applied to validating phone numbers, serial numbers, barcodes, zip codes and any other text input.
 
+### 62. How would you implement application-wide exception handling in your Angular app?
 
- 
+Angular has a built-in error handler service called $exceptionHandler which can easily be overriden as seen below:
+```js
+myApp.factory('$exceptionHandler', function($log, ErrorService) {
+  return function(exception, cause) {
+    if (console) {
+      $log.error(exception);
+      $log.error(cause);
+    }
+
+    ErrorService.send(exception, cause);
+  };
+});
+```
+This is very useful for sending errors to third party error logging services or helpdesk applications. Errors trapped inside of event callbacks are not propagated to this handler, but can manually be relayed to this handler by calling $exceptionHandler(e) from within a try catch block.
+
+### 63. How do you hide an HTML element via a button click in AngularJS?
+
+This can be done by using the ng-hide directive in conjunction with a controller to hide an HTML element on button click.
+```html
+<div ng-controller="MyCtrl">
+  <button ng-click="hide()">Hide element</button>
+  <p ng-hide="isHide">Hello World!</p>
+</div>
+```
+```js
+ function MyCtrl($scope) {
+  $scope.isHide = false;
+  $scope.hide = function() {
+    $scope.isHide = true;
+  };
+}
+```
+
+### 64. How would you react on model changes to trigger some further action? For instance, say you have an input text field called email and you want to trigger or execute some code as soon as a user starts to type in their email.
+
+This can be achieved by using $watch function in the controller.
+```js
+function MyCtrl($scope) {
+  $scope.email = '';
+
+  $scope.$watch('email', function(newValue, oldValue) {
+    if ($scope.email.length > 0) {
+      console.log('User has started writing into email');
+    }
+  });
+}
+```
+
+### 65. How do you disable a button depending on a checkbox’s state?
+
+The developer can use the ng-disabled directive and bind its condition to the checkbox’s state.
+```html
+<body ng-app>
+  <label><input type="checkbox" ng-model="checked"/>Disable Button</label>
+  <button ng-disabled="checked">Select me</button>
+</body>
+```
