@@ -551,3 +551,5 @@ The developer can use the ng-disabled directive and bind its condition to the ch
   <button ng-disabled="checked">Select me</button>
 </body>
 ```
+
+https://www.c-sharpcorner.com/article/top-50-angularjs-interview-questions-and-answers/
