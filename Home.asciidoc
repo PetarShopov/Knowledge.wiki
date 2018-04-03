@@ -22,6 +22,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Build-tools.-Package-managers,-task-runners--and-bundlers.[Build tools. Package managers, task runners and bundlers.]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JSON-Web-Token.-Using-JWT-with-Passport-authentication-for-nodejs-server[JSON Web Token - JWT]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Top-AngularJS-Interview-Questions[AngularJS Interview Questions]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Must-Know-Questions[Must know questions]
 
 ## Architecture 
