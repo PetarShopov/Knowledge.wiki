@@ -552,4 +552,33 @@ The developer can use the ng-disabled directive and bind its condition to the ch
 </body>
 ```
 
+### 66. What is transclude?
+
+Transclude is a setting to tell angular to capture everything that is put inside the directive in the markup and use it somewhere(Where actually the ng-transclude is at) in the directive's template.
+
+If you write a custom directive you use ng-transclude in the directive template to mark the point where you want to insert the contents of the element
+```js
+angular.module('app', [])
+  .directive('hero', function () {
+    return {
+      restrict: 'E',
+      transclude: true,
+      scope: { name:'@' },
+      template: '<div>' +
+                  '<div>{{name}}</div><br>' +
+                  '<div ng-transclude></div>' +
+                '</div>'
+    };
+  });
+```
+If you put this in your markup
+```html
+<hero name="superman">Stuff inside the custom directive</hero>
+```
+It would show up like:
+```
+Superman
+Stuff inside the custom directive
+```
 https://www.c-sharpcorner.com/article/top-50-angularjs-interview-questions-and-answers/
+https://www.codeproject.com/Articles/891718/AngularJS-Interview-Questions-and-Answers
