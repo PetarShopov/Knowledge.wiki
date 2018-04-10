@@ -1,0 +1,363 @@
+## ECMAScript 2016
+
+### 1. Array.prototype.includes
+
+`includes` is a simple instance method on the Array and helps to easily find if an item is in the Array (including `NaN` unlike `indexOf`).
+```js
+const arr = [1, 2, 3, 4, NaN];
+
+//instead of
+if(arr.indexOf(3) >= 0) {
+    console.log(true);
+}
+//use
+if(arr.includes(3)){
+    console.log(true);
+}
+//PS: Note that indexOf doesn't work for searching NaN
+arr.includes(NaN); //true
+arr.indexOf(NaN); //-1
+```
+
+### 2. Exponentiation infix operator
+
+Math operations like addition and subtraction have infix operators like `+` and `-` , respectively. Similar to them, the `**` infix operator is commonly used for exponent operation. In ECMAScript 2016, the `**` was introduced instead of `Math.pow` .
+```js
+//instead of
+Math.pow(7,2) //49
+//use
+7**2 //49
+```
+
+## ECMAScript 2017
+
+### 1. Object.values()
+
+`Object.values()` is a new function that’s similar to `Object.keys()` but returns all the values of the Object’s own properties excluding any value(s) in the prototypical chain.
+```js
+const cars = {BMW: 3, Tesla: 2, Toyota: 1};
+//ES2015
+const vals = Object.keys(cars).map(key => cars[key]);
+console.log(vals); //[3, 2, 1];
+//ES2017
+const vals = Object.values(cars);
+console.log(vals); //[3, 2, 1];
+```
+
+### 2. Object.entries()
+
+`Object.entries()` is related to `Object.keys` , but instead of returning just keys, it returns both keys and values in the array fashion. This makes it very simple to do things like using objects in loops or converting objects into Maps.
+
+Example 1:
+```js
+const cars = {BMW: 3, Tesla: 2, Toyota: 1};
+//ES5.1
+//instead of extracting keys and then again looping
+Object.keys(cars).forEach(key => console.log('key: ' + key + 'value: ' + cars[key]));
+//ES2017 (ES8)
+for (let [key, value] of Object.entries(cars)){
+    console.log(`key: ${key} value: ${value}`);
+}
+```
+Example 2:
+```js
+const cars = {BMW: 3, Tesla: 2, Toyota: 1};
+//ES2015
+//instead of get object keys and then add each item to Map in the loop
+const map1 = new Map();
+Object.keys(cars).forEach(key => map1.set(key, cars[key]));
+console.log(map1); // Map { `BMW` => 3, `Tesla` => 2, `Toyota` => 1}
+//ES2017 (ES8)
+const map = new Map(Object.entries(cars));
+console.log(map); // Map { `BMW` => 3, `Tesla` => 2, `Toyota` => 1}
+```
+
+### 3. String padding
+
+Two instance methods were added to String — `String.prototype.padStart` and `String.prototype.padEnd` — that allow appending/prepending either an empty string or some other string to the start or the end of the original string.
+```js
+'someString'.padStart(numberOfCharcters, stringForPadding); 
+'5'.padStart(10) // '          5'
+'5'.padStart(10, '=*') //'=*=*=*=*=5'
+'5'.padEnd(10) // '5         '
+'5'.padEnd(10, '=*') //'5=*=*=*=*='
+```
+#### 3.1 padEnd example:
+`padEnd` really comes in handy when we are printing multiple items of varying lengths and want to right-align them properly.
+
+The example below is a good realistic example of how `padEnd` , `padStart` , and `Object.entries` all come together to produce a beautiful output.
+```js
+const cars = {
+  '🚙BMW': '10',
+  '🚘Tesla': '5',
+  '🚖Lamborghini': '0'
+}
+Object.entries(cars).map(([name, count]) => {
+  //padEnd appends ' -' until the name becomes 20 characters
+  //padStart prepends '0' until the count becomes 3 characters.
+  console.log(`${name.padEnd(20, ' -')} Count: ${count.padStart(3, '0')}`)
+});
+//Prints..
+// 🚙BMW - - - - - - -  Count: 010
+// 🚘Tesla - - - - - -  Count: 005
+// 🚖Lamborghini - - -  Count: 000
+```
+#### 3.2 ⚠️ padStart and padEnd on Emojis and other double-byte chars
+Emojis and other double-byte chars are represented using multiple bytes of unicode. So padStart and padEnd might not work as expected!⚠️
+
+For example: Let’s say we are trying to pad the string `heart` to reach `10` characters with the ❤️ emoji. The result will look like below:
+```js
+//Notice that instead of 5 hearts, there are only 2 hearts and 1 heart that looks odd!
+'heart'.padStart(10, "❤️"); // prints.. '❤️❤️❤heart'
+```
+This is because ❤️ is 2 code points long (`'\u2764\uFE0F'`)! The word `heart` itself is 5 characters, so we only have a total of 5 chars left to pad. So what happens is that JS pads two hearts using `'\u2764\uFE0F'` and that produces ❤️❤️. For the last one it simply uses the first byte of the heart `\u2764` which produces ❤
+
+So we end up with: `❤️❤️❤heart`
+
+### 4. Object.getOwnPropertyDescriptors
+
+This method returns all the details (including getter getand setter set methods) for all the properties of a given object. The main motivation to add this is to allow shallow copying / cloning an object into another object that also copies getter and setter functions as opposed to Object.assign .
+
+Object.assign shallow copies all the details except getter and setter functions of the original source object.
+
+The example below shows the difference between `Object.assign` and `Object.getOwnPropertyDescriptors` along with `Object.defineProperties` to copy an original object `Car` into a new object `ElectricCar` . You’ll see that by using `Object.getOwnPropertyDescriptors` ,`discount` getter and setter functions are also copied into the target object.
+```js
+var Car = {
+ name: 'BMW',
+ price: 1000000,
+ set discount(x) {
+  this.d = x;
+ },
+ get discount() {
+  return this.d;
+ },
+};
+//Print details of Car object's 'discount' property
+console.log(Object.getOwnPropertyDescriptor(Car, 'discount'));
+//prints..
+// { 
+//   get: [Function: get],
+//   set: [Function: set],
+//   enumerable: true,
+//   configurable: true
+// }
+//Copy Car's properties to ElectricCar using Object.assign
+const ElectricCar = Object.assign({}, Car);
+//Print details of ElectricCar object's 'discount' property
+console.log(Object.getOwnPropertyDescriptor(ElectricCar, 'discount'));
+//prints..
+// { 
+//   value: undefined,
+//   writable: true,
+//   enumerable: true,
+//   configurable: true 
+  
+// }
+//⚠️Notice that getters and setters are missing in ElectricCar object for 'discount' property !👎👎
+//Copy Car's properties to ElectricCar2 using Object.defineProperties 
+//and extract Car's properties using Object.getOwnPropertyDescriptors
+const ElectricCar2 = Object.defineProperties({}, Object.getOwnPropertyDescriptors(Car));
+//Print details of ElectricCar2 object's 'discount' property
+console.log(Object.getOwnPropertyDescriptor(ElectricCar2, 'discount'));
+//prints..
+// { get: [Function: get],  👈🏼👈🏼👈🏼
+//   set: [Function: set],  👈🏼👈🏼👈🏼
+//   enumerable: true,
+//   configurable: true 
+// }
+// Notice that getters and setters are present in the ElectricCar2 object for 'discount' property!
+```
+
+### 5. Add trailing commas in the function parameters
+
+This is a minor update that allows us to have trailing commas after the last function parameter. Why? To help with tools like git blame to ensure only new developers get blamed.
+
+The below example shows the problem and the solution.
+```js
+//ES5
+function Person(
+    name,
+    age
+){
+this.name = name;
+this.age = age;
+} 
+//ECMAScript 2017
+function Person(
+    name,
+    age, // can add comma here, prevents a lot of issues
+){
+this.name = name;
+this.age = age;
+} 
+```
+Note: You can also call functions with trailing commas!
+
+### 6. Async/Await
+
+This, by far, is the most important and most useful feature if you ask me. Async functions allows us to not deal with callback hell and make the entire code look simple.
+
+The `async` keyword tells the JavaScript compiler to treat the function differently. The compiler pauses whenever it reaches the `await` keyword within that function. It assumes that the expression after `await` returns a promise and waits until the promise is resolved or rejected before moving further.
+
+In the example below, the getAmount function is calling two asynchronous functions `getUser` and `getBankBalance` . We can do this in promise, but using `async await` is more elegant and simple.
+```js
+//Instead of 
+//ES2015 Promise
+function getAmount(userId) {
+    getUser(userId)
+        .then(getBankBankBalance)
+        .then(amount => {
+            console.log(amount);
+        });
+}
+
+//Use..
+//ES2017
+async function getAmount2(userId) {
+    var user = await getUser(userId);
+    var amount = await getBankBalance(user);
+    console.log(amount)
+}
+
+getAmount('1') // $1,000
+getAmount2('1') // $1,000
+
+function getUser(userId){
+    return new Promise(resolve => {
+        setTimeout(() => {
+            resolve('john');
+        }, 1000);
+    })
+}
+
+function getBankBalance(userId){
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (user === 'john') {
+                resolve('$1,000')
+            } else {
+                reject('unknown user');
+            }
+        }, 1000);
+    });
+}
+```
+
+#### 6.1 Async functions themselves return a Promise.
+
+If you are waiting for the result from an async function, you need to use Promise’s `then` syntax to capture its result.
+
+In the following example, we want to log the result using `console.log` but not within the doubleAndAdd. So we want to wait and use `then` syntax to pass the result to `console.log`.
+```js
+//Async functions themselves return a Promise!
+async function doubleAndAdd(a, b) {
+    a = await doubleAfter1Sec(a);
+    b = await doubleAfter1Sec(b);
+    return a+ b;
+}
+
+//Usage:
+doubleAndAdd(1, 2).then(console.log);
+
+function doubleAfter1Sec(param) {
+    return new Promise (resolve => {
+        setTimeout(resolve(param * 2), 1000);
+    });
+}
+```
+
+#### 6.2 Calling async/await in parallel
+In the previous example we are calling await twice, but each time we are waiting for one second (total 2 seconds). Instead we can parallelize it since `a` and `b` are not dependent on each other using `Promise.all`.
+```js
+//Async functions themselves return a Promise!
+async function doubleAndAdd(a, b) {
+    //Notice that i'm using Promise.all and the use of Array destructuring 
+    [a, b] = await Promise.all([doubleAfter1Sec(a), doubleAfter1Sec(b)]);
+    return a+ b;
+}
+
+//Usage:
+doubleAndAdd(1, 2).then(console.log);
+
+function doubleAfter1Sec(param) {
+    return new Promise (resolve => {
+        setTimeout(resolve(param * 2), 1000);
+    });
+}
+```
+#### 6.3 Error handling async/await functions
+There are various ways to handle errors when using async await.
+
+##### Option 1 — Use try catch within the function
+```js
+//Option 1 - Use try catch within the function
+async function doubleAndAdd(a, b) {
+ try {
+  a = await doubleAfter1Sec(a);
+  b = await doubleAfter1Sec(b);
+ } catch (e) {
+  return NaN; //return something
+ }
+return a + b;
+}
+//Usage:
+doubleAndAdd('one', 2).then(console.log); // NaN
+doubleAndAdd(1, 2).then(console.log); // 6
+function doubleAfter1Sec(param) {
+ return new Promise((resolve, reject) => {
+  setTimeout(function() {
+   let val = param * 2;
+   isNaN(val) ? reject(NaN) : resolve(val);
+  }, 1000);
+ });
+}
+```
+##### Option 2— Catch every await expression
+Since every await expression returns a Promise, you can catch errors on each line as shown below.
+```js
+//Option 2 - *Catch* errors on  every await line
+//as each await expression is a Promise in itself
+async function doubleAndAdd(a, b) {
+ a = await doubleAfter1Sec(a).catch(e => console.log('"a" is NaN')); // 👈
+ b = await doubleAfter1Sec(b).catch(e => console.log('"b" is NaN')); // 👈
+ if (!a || !b) {
+  return NaN;
+ }
+ return a + b;
+}
+//Usage:
+doubleAndAdd('one', 2).then(console.log); // NaN  and logs:  "a" is NaN
+doubleAndAdd(1, 2).then(console.log); // 6
+function doubleAfter1Sec(param) {
+ return new Promise((resolve, reject) => {
+  setTimeout(function() {
+   let val = param * 2;
+   isNaN(val) ? reject(NaN) : resolve(val);
+  }, 1000);
+ });
+}
+```
+##### Option 3 — Catch the entire async-await function
+```js
+//Option 3 - Dont do anything but handle outside the function
+//since async / await returns a promise, we can catch the whole function's error
+async function doubleAndAdd(a, b) {
+ a = await doubleAfter1Sec(a);
+ b = await doubleAfter1Sec(b);
+ return a + b;
+}
+//🚀Usage:
+doubleAndAdd('one', 2)
+.then(console.log)
+.catch(console.log); // 👈👈🏼<------- use "catch"
+function doubleAfter1Sec(param) {
+ return new Promise((resolve, reject) => {
+  setTimeout(function() {
+   let val = param * 2;
+   isNaN(val) ? reject(NaN) : resolve(val);
+  }, 1000);
+ });
+}
+```
+
+## ECMAScript 2018
