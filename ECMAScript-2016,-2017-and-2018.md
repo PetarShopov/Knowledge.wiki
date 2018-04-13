@@ -346,7 +346,7 @@ async function doubleAndAdd(a, b) {
  b = await doubleAfter1Sec(b);
  return a + b;
 }
-//🚀Usage:
+//Usage:
 doubleAndAdd('one', 2)
 .then(console.log)
 .catch(console.log); // 👈👈🏼<------- use "catch"
@@ -361,3 +361,48 @@ function doubleAfter1Sec(param) {
 ```
 
 ## ECMAScript 2018
+
+### 1. Shared memory and atomics
+
+This is a huge, pretty advanced feature and is a core enhancement to JS engines.
+
+**The main idea is to bring some sort of multi-threading feature to JavaScript so that JS developers can write high-performance, concurrent programs in the future by allowing to manage memory by themselves instead of letting JS engine manage memory.**
+
+This is done by a new type of a global object called **SharedArrayBuffer** that essentially stores data in a **shared memory space**. So this data can be shared between the main JS thread and web-worker threads.
+
+Until now, if we want to share data between the main JS thread and web-workers, we had to copy the data and send it to the other thread using `postMessage` . Not anymore!
+
+You simply use SharedArrayBuffer and the data is instantly accessible by both the main thread and multiple web-worker threads.
+
+But sharing memory between threads can cause race conditions. To help avoid race conditions, the “Atomics” global object is introduced. Atomics provides various methods to lock the shared memory when a thread is using its data. It also provides methods to update such data in that shared memory safely.
+
+The recommendation is to use this feature via some library, but right now there are no libraries built on top of this feature.
+
+### 2. Asynchronous Iteration
+
+This is an *extremely* useful feature. Basically it allows us to create loops of async code with ease!
+
+This feature adds a new `for-await-of` loop that allows us to call async functions that return promises (or Arrays with a bunch of promises) in a loop. The cool thing is that the loop waits for each Promise to resolve before doing to the next loop.
+```js
+const promises = [
+    new Promise(resolve => resolve(1)),
+    new Promise(resolve => resolve(2)),
+    new Promise(resolve => resolve(3)),
+];
+//Before: for-of uses regular sync iterator, doesn't wait for promises to resolve 
+async function test1() {
+    for (const obj of promises) {
+        console.log(obj); // Logs 3 promise objects
+    }
+}
+//After: for-await-of uses Asyn sync iterator, waits for promises to resolve for each loop
+async function test2() {
+    for await (const obj of promises) {
+        console.log(obj); // Logs 1, 2, 3
+    }
+}
+test1(); // promise, promise, promise
+test2(); // logs 1, 2, 3
+```
+
+
