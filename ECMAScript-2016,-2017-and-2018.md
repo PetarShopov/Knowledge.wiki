@@ -381,9 +381,8 @@ The recommendation is to use this feature via some library, but right now there 
 This ECMAScript proposal joined the ES2017 line up and introduces `SharedArrayBuffer` and a namespace object `Atomics` with helper functions. Super high-level (pun intended), this proposal is our next step towards high-level parallelism in JavaScript.
 
 We're using JavaScript for more and more operations in the browser relying on Just-in-Time compilers and fast CPUs. Unfortunately, as Lars T. Hansen says in his awesome post, A Taste of JavaScript's New Parallel Primitives from May 2016:
-```
+
 But JS JITs are now improving more slowly, and CPU performance improvement has mostly stalled. Instead of faster CPUs, all consumer devices — from desktop systems to smartphones — now have multiple CPUs (really CPU cores), and except at the low end they usually have more than two. A programmer who wants better performance for her program has to start using multiple cores in parallel. That is not a problem for "native" applications, which are all written in multi-threaded programming languages (Java, Swift, C#, and C++), but it is a problem for JS, which has very limited facilities for running on multiple CPUs (web workers, slow message passing, and few ways to avoid data copying).
-```
 
 #### SharedArrayBuffer
 
@@ -396,11 +395,11 @@ Basically, one of the first ways we were able to run tasks in parallel was with 
 #### SharedArrayBuffer Update
 
 Before we move on it's important to note some current hold-ups for `SharedArrayBuffer`. If you've been paying attention to the news lately you may be aware of the processor chip security design flaw causing two vulnerabilities: `Meltdown` and `Spectre`. Feel free to read up on it but just know that browsers are disabling `SharedArrayBuffer` until this issue is resolved.
-```
+
 SharedArrayBuffer is being disabled because you can update its values in a worker, in a tight loop. Then, from another thread, that data can be used as a high-resolution timer.
 
 It'll return once the underlying processor issues are patched.
-```
+
 
 #### Atomics
 
