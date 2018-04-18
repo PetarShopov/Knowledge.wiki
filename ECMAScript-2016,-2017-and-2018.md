@@ -378,6 +378,38 @@ But sharing memory between threads can cause race conditions. To help avoid race
 
 The recommendation is to use this feature via some library, but right now there are no libraries built on top of this feature.
 
+This ECMAScript proposal joined the ES2017 line up and introduces `SharedArrayBuffer` and a namespace object `Atomics` with helper functions. Super high-level (pun intended), this proposal is our next step towards high-level parallelism in JavaScript.
+
+We're using JavaScript for more and more operations in the browser relying on Just-in-Time compilers and fast CPUs. Unfortunately, as Lars T. Hansen says in his awesome post, A Taste of JavaScript's New Parallel Primitives from May 2016:
+```
+But JS JITs are now improving more slowly, and CPU performance improvement has mostly stalled. Instead of faster CPUs, all consumer devices — from desktop systems to smartphones — now have multiple CPUs (really CPU cores), and except at the low end they usually have more than two. A programmer who wants better performance for her program has to start using multiple cores in parallel. That is not a problem for "native" applications, which are all written in multi-threaded programming languages (Java, Swift, C#, and C++), but it is a problem for JS, which has very limited facilities for running on multiple CPUs (web workers, slow message passing, and few ways to avoid data copying).
+```
+
+#### SharedArrayBuffer
+
+This proposal provides us with the building blocks for multi-core computation to research different approaches to implement higher-level parallel constructs in JavaScript. What might those building blocks be? May I introduce you to `SharedArrayBuffer`. MDN has a great succinct definition so I'll just plop that in right here:
+
+The `SharedArrayBuffer` object is used to represent a generic, fixed-length raw binary data buffer, similar to the `ArrayBuffer` object, but in a way that they can be used to create views on shared memory. Unlike an `ArrayBuffer`, a `SharedArrayBuffer` cannot become detached.
+
+Basically, one of the first ways we were able to run tasks in parallel was with web workers. Since the workers ran in their own global environments they were unable to share, by default, until communication between the workers, or between workers and the main thread, evolved. The `SharedArrayBuffer` object allows you to share bytes of data between multiple workers and the main thread. Plus, unlike its predecessor `ArrayBuffer`, the memory represented by `SharedArrayBuffer` can be referenced from multiple agents (i.e. web workers or the web page's main program) simultaneously. You can do this using postMessage to transfer the `SharedArrayBuffer` from one of these agents to the another. Put it all together, and what do you got? Transferring data between multiple workers and the main thread using `SharedArrayBuffer` so that you can execute multiple tasks at once which == parallelism in JavaScript. But wait, there's more!
+
+#### SharedArrayBuffer Update
+
+Before we move on it's important to note some current hold-ups for `SharedArrayBuffer`. If you've been paying attention to the news lately you may be aware of the processor chip security design flaw causing two vulnerabilities: `Meltdown` and `Spectre`. Feel free to read up on it but just know that browsers are disabling `SharedArrayBuffer` until this issue is resolved.
+```
+SharedArrayBuffer is being disabled because you can update its values in a worker, in a tight loop. Then, from another thread, that data can be used as a high-resolution timer.
+
+It'll return once the underlying processor issues are patched.
+```
+
+#### Atomics
+
+Okay, the next stop on this parallel train: `Atomics`, which is a global variable that has two methods. First, let me present you with the problem the `Atomics` methods solve. When sharing a `SharedArrayBuffer` between agents (as a reminder agents are the web workers or the web page's main program) each of those agents can read and write to its memory at any time. So, how do you keep this sane and organized, making sure each agent knows to wait for another agent to finish writing their data?
+
+`Atomics` methods wake and load! Agents will "sleep" in the wait queue while waiting for another agent to finish writing their data, so `Atomics.wake` is a method that lets them know to wake up. When you need to read the data you use `Atomics.load` to load data from a certain location. The location is based on the methods two parameters: a `TypedArray`, an array-like mechanism for accessing raw binary data (what `SharedArrayBuffer` is using), and an index to find the position in that `TypedArray`. There is more to it than what we've just covered but that's the gist of it.
+
+For now, `Atomics` has only these two methods. Eventually, Hansen (our lovely author of this proposal and explainer of parallel things) says, there should be more methods, like `store` and `compareExchange`, to truly implement synchronization. Again, we are at the beginning stages of parallelism in JavaScript and this proposal is providing us with the building blocks to get there.
+
 ### 2. Asynchronous Iteration
 
 This is an *extremely* useful feature. Basically it allows us to create loops of async code with ease!
