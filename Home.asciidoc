@@ -14,6 +14,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Async-and-Await[Async and Await]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Generators,-Spread-and-Rest-Operators[ES6 Generators, Spread and Rest Operators]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ES6-Symbols[Metaprogramming - ES6 Symbols] 
+1. link:https://github.com/PetarShopov/Knowledge/wiki/ECMAScript-2016,-2017-and-2018[ECMAScript 2016, 2017 and 2018] 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Web-Workers.-Service-Workers.[Web Workers. Service Workers.
 ] 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax[HTTP, HTTPS, RESTful Services and AJAX]
@@ -29,6 +30,7 @@
 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Flux-Architecture[Flux]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Redux-Architecture[Redux]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Design-Patterns[Design Patterns]
 
 ## Recommended Books and Articles
 1. link:http://speakingjs.com/es5/index.html[Speaking JS (O`REILLY) - ES5]
