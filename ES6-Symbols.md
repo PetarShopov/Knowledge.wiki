@@ -3,22 +3,22 @@ Symbols are a new primitive type in ECMAScript 6. This blog post explains how th
 ## 1. A new primitive type
 
 ECMAScript 6 introduces a new primitive type: symbols. They are tokens that serve as unique IDs. You create symbols via the factory function Symbol() (which is loosely similar to String returning strings if called as a function):
-```
+```js
 let symbol1 = Symbol();
 ```
 Symbol() has an optional string-valued parameter that lets you give the newly created symbol a description:
-```
+```js
 > let symbol2 = Symbol('symbol2');
 > String(symbol2)
 'Symbol(symbol2)'
 ```
 Every symbol returned by Symbol() is unique, every symbol has its own identity:
-```
+```js
 > symbol1 === symbol2
 false
 ```
 You can see that symbols are primitive if you apply the typeof operator to one of them – it will return a new symbol-specific result:
-```
+```js
 > typeof symbol1
 'symbol'
 ```
@@ -27,7 +27,7 @@ Aside: Two quick ideas of mine. If a symbol has no description, JavaScript engin
 ### 1.1 Symbols as property keys 
 
 Symbols can be used as property keys:
-```
+```js
 const MY_KEY = Symbol();
 let obj = {};
 
@@ -35,14 +35,14 @@ obj[MY_KEY] = 123;
 console.log(obj[MY_KEY]); // 123
 ```
 Classes and object literals have a feature called computed property keys [2]: You can specify the key of a property via an expression, by putting it in square brackets. In the following object literal, we use a computed property key to make the value of MY_KEY the key of a property.
-```
+```js
 const MY_KEY = Symbol();
 let obj = {
     [MY_KEY]: 123
 };
 ```
 A method definition can also have a computed key:
-```
+```js
 const FOO = Symbol();
 let obj = {
     [FOO]() {
@@ -60,7 +60,7 @@ Given that there is now a new kind of value that can become the key of a propert
 * Property names are strings.
 
 Let’s examine the API for enumerating own property keys by first creating an object.
-```
+```js
 let obj = {
     [Symbol('my_key')]: 1,
     enum: 2,
@@ -70,22 +70,22 @@ Object.defineProperty(obj,
     'nonEnum', { enumerable: false });
 ```
 Object.getOwnPropertyNames() ignores symbol-valued property keys:
-```
+```js
 > Object.getOwnPropertyNames(obj)
 ['enum', 'nonEnum']
 ```
 Object.getOwnPropertySymbols() ignores string-valued property keys:
-```
+```js
 > Object.getOwnPropertySymbols(obj)
 [Symbol(my_key)]
 ```
 Reflect.ownKeys() considers all kinds of keys:
-```
+```js
 > Reflect.ownKeys(obj)
 [Symbol(my_key), 'enum', 'nonEnum']
 ```
 The name of Object.keys() doesn’t really work, anymore: it only considers enumerable property keys that are strings.
-```
+```js
 > Object.keys(obj)
 ['enum']
 ```
@@ -93,7 +93,7 @@ The name of Object.keys() doesn’t really work, anymore: it only considers enum
 ## 2. Using symbols to represent concepts
 
 In ECMAScript 5, one often represents concepts (think enum constants) via strings. For example:
-```
+```js
 var COLOR_RED    = 'RED';
 var COLOR_ORANGE = 'ORANGE';
 var COLOR_YELLOW = 'YELLOW';
@@ -102,7 +102,7 @@ var COLOR_BLUE   = 'BLUE';
 var COLOR_VIOLET = 'VIOLET';
 ```
 However, strings are not as unique as we’d like them to be. To see why, let’s look at the following function.
-```
+```js
 function getComplement(color) {
     switch (color) {
         case COLOR_RED:
@@ -123,7 +123,7 @@ function getComplement(color) {
 } 
 ```
 It is noteworthy that you can use arbitrary expressions as switch cases, you are not limited in any way. For example:
-```
+```js
 function isThree(x) {
     switch (x) {
         case 1 + 1 + 1:
@@ -136,13 +136,13 @@ function isThree(x) {
 We use the flexibility that switch offers us and refer to the colors via our constants (COLOR_RED etc.) instead of hard-coding them ('RED' etc.).
 
 Interestingly, even though we do so, there can still be mix-ups. For example, someone may define a constant for a mood:
-```
+```js
 var MOOD_BLUE = 'BLUE';
 ```
 Now the value of BLUE is not unique anymore and MOOD_BLUE can be mistaken for it. If you use it as a parameter for getComplement(), it returns 'ORANGE' where it should throw an exception.
 
 Let’s use symbols to fix this example. Now we can also use the ECMAScript 6 feature const, which lets us declare actual constants (you can’t change what value is bound to a constant, but the value itself may be mutable).
-```
+```js
 const COLOR_RED    = Symbol();
 const COLOR_ORANGE = Symbol();
 const COLOR_YELLOW = Symbol();
@@ -166,7 +166,7 @@ Mixins are object fragments (sets of methods) that you can compose to augment th
 Public methods are seen by clients of the object a mixin is added to. For usability’s sake, you probably want those methods to have string keys. Internal methods are only known to the mixin or only needed to communicate with it. They profit from having symbols as keys.
 
 Symbols do not offer real privacy, because it is easy to find out the symbol-valued property keys of an object. But the guarantee that a property key can’t ever clash with any other property key is often enough. If you truly want to prevent the outside from accessing private data, you need to use WeakMaps or closures. For example:
-```
+```js
 // One WeakMap per private property
 const PASSWORD = new WeakMap();
 class Login {
@@ -182,7 +182,7 @@ class Login {
 The instances of Login are keys in the WeakMap PASSWORD. The WeakMap does not prevent the instances from being garbage-collected. Entries whose keys are objects that don’t exist anymore are removed from WeakMaps.
 
 The same code looks as follows if you use a symbol key for the internal property.
-```
+```js
 const PASSWORD = Symbol();
 class Login {
     constructor(name, password) {
@@ -200,7 +200,7 @@ class Login {
 Symbols having unique identities makes them ideal as keys of public properties that exist on a different level than “normal” property keys, because meta-level keys and normal keys must not clash. One example of meta-level properties are methods that objects can implement to customize how they are treated by a library. Using symbol keys protect the library from mistaking normal methods as customization methods.
 
 Iterability [3] in ECMAScript 6 is one such customization. An object is iterable if it has a method whose key is the symbol (stored in) Symbol.iterator. In the following code, obj is iterable.
-```
+```js
 let obj = {
     data: [ 'hello', 'world' ],
     [Symbol.iterator]() {
@@ -221,7 +221,7 @@ let obj = {
 };
 ```
 The iterability of obj enables you to use the for-of loop and similar JavaScript features:
-```
+```js
 for (let x of obj) {
     console.log(x);
 }
@@ -230,7 +230,7 @@ for (let x of obj) {
 ## 4. Crossing realms with symbols
 
 A code realm (short: realm) is a context in which pieces of code exist. It includes global variables, loaded modules and more. Even though code exists “inside” exactly one realm, it may have access to code in other realms. For example, each frame in a browser has its own realm. And execution can jump from one frame to another, as the following HTML demonstrates.
-```
+```html
 <head>
     <script>
         function test(arr) {
@@ -260,13 +260,13 @@ In contrast, members of the primitive types boolean, number and string don’t h
 Symbols have individual identities and thus don’t travel across realms as smoothly as other primitive values. That is a problem for symbols such as Symbol.iterator that should work across realms: If an object is iterable in one realm, it should be iterable in others, too. If a cross-realm symbol is provided by the JavaScript engine, the engine can make sure that the same value is used in each realm. For libraries, however, we need extra support, which comes in the form of the global symbol registry: This registry is global to all realms and maps strings to symbols. For each symbol, libraries need to come up with a string that is as unique as possible. To create the symbol, they don’t use Symbol(), they ask the registry for the symbol that the string is mapped to. If the registry already has an entry for the string, the associated symbol is returned. Otherwise, entry and symbol are created first.
 
 You ask the registry for a symbol via Symbol.for() and retrieve the string associated with a symbol (its key) via Symbol.keyFor():
-```
+```js
 > let sym = Symbol.for('Hello everybody!');
 > Symbol.keyFor(sym)
 'Hello everybody!'
 ```
 As expected, cross-realm symbols, such as Symbol.iterator, that are provided by the JavaScript engine are not in the registry:
-```
+```js
 > Symbol.keyFor(Symbol.iterator)
 undefined
 ```
@@ -278,12 +278,12 @@ JavaScript warns you about two mistakes by throwing exceptions: Invoking Symbol 
 ### 5.1. Invoking Symbol as a constructor
 
 While all other primitive values have literals, you need to create symbols by function-calling Symbol. Thus, it is relatively easy to accidentally invoke Symbol as a constructor. That produces instances of Symbol and is not very useful. Therefore, an exception is thrown when you try to do that:
-```
+```js
 > new Symbol()
 TypeError: Symbol is not a constructor
 ```
 There is still a way to create wrapper objects, instances of Symbol: Object, called as a function, converts all values to objects, including symbols.
-```
+```js
 > let sym = Symbol();
 > typeof sym
 'symbol'
@@ -298,17 +298,17 @@ true
 ### 5.2. Coercing a symbol to string
 
 Given that both strings and symbols can be property keys, you want to protect people from accidentally converting a symbol to a string. For example, like this:
-```
+```js
 let propertyKey = '__' + anotherPropertyKey;
 ```
 ECMAScript 6 throws an exception if one uses implicit conversion to string (handled internally via the ToString operation):
-```
+```js
 > var sym = Symbol('My symbol');
 > '' + sym
 TypeError: Cannot convert a Symbol value to a string
 ```
 However, you can still explicitly convert symbols to strings:
-```
+```js
 > String(sym)
 'Symbol(My symbol)'
 > sym.toString()
@@ -324,7 +324,7 @@ In some ways, symbols are like primitive values, in other ways, they are like ob
 * Symbols are like strings (primitive values) w.r.t. what they are used for: as representations of concepts and as property keys.
 * Symbols are like objects in that each symbol has its own identity.
 The latter point can be illustrated by using objects as colors instead of symbols:
-```
+```js
 const COLOR_RED = Object.freeze({});
 ···
 ```
@@ -351,7 +351,7 @@ There is one hypothetical alternative to symbols when it comes to clash-free pro
 ### 6.3. TODO: JSON?
 
 Only string-valued keys...
-```
+```js
 function symbolReplacer(key, value) {
     if (typeof value === 'symbol') {
         return '@@' + Symbol.keyFor(value) + '@@';
