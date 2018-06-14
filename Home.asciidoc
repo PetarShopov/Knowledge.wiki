@@ -20,6 +20,7 @@
 ] 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax[HTTP, HTTPS, RESTful Services and AJAX]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Introduction-to-window.fetch()[Introduction to window.fetch()]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/sessionStorage,-localStorage-and-Cookies[sessionStorage, localStorage and Cookies]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems:-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Build-tools.-Package-managers,-task-runners-and-bundlers[Build tools. Package managers, task runners and bundlers.]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Essential-Git-Commands[Essential Git Commands]
