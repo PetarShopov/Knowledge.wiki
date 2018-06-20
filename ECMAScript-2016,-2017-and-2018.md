@@ -436,4 +436,154 @@ test1(); // promise, promise, promise
 test2(); // logs 1, 2, 3
 ```
 
+### 3. Promise.finally()
 
+A Promise chain can either succeed and reach the final `.then()` or fail and trigger a `.catch()` block. In some cases, you want to run the same code regardless of the outcome — for example, to clean up, remove a dialog, close a database connection etc.
+
+The `.finally()` prototype allows you to specify final logic in one place rather than duplicating it within the last `.then()` and `.catch()`:
+```js
+function doSomething() {
+  doSomething1()
+  .then(doSomething2)
+  .then(doSomething3)
+  .catch(err => {
+    console.log(err);
+  })
+  .finally(() => {
+    // finish here!
+  });
+}
+```
+
+### 4. Rest/Spread Properties
+
+ES2015 introduced the rest parameters and spread operators. The three-dot (`...`) notation applied to array operations only. Rest parameters convert the last arguments passed to a function into an array:
+```js
+restParam(1, 2, 3, 4, 5);
+
+function restParam(p1, p2, ...p3) {
+  // p1 = 1
+  // p2 = 2
+  // p3 = [3, 4, 5]
+}
+```
+
+The spread operator works in the opposite way, and turns an array into separate arguments which can be passed to a function. For example, `Math.max()` returns the highest value, given any number of arguments:
+```js
+const values = [99, 100, -1, 48, 16];
+console.log( Math.max(...values) ); // 100
+```
+ES2018 enables similar rest/spread functionality for object destructuring as well as arrays. A basic example:
+```js
+const myObject = {
+  a: 1,
+  b: 2,
+  c: 3
+};
+
+const { a, ...x } = myObject;
+// a = 1
+// x = { b: 2, c: 3 }
+```
+Or you can use it to pass values to a function:
+```js
+restParam({
+  a: 1,
+  b: 2,
+  c: 3
+});
+
+function restParam({ a, ...x }) {
+  // a = 1
+  // x = { b: 2, c: 3 }
+}
+```
+Like arrays, you can only use a single rest parameter at the end of the declaration. In addition, it only works on the top level of each object and not sub-objects.
+
+The spread operator can be used within other objects. For example:
+```js
+const obj1 = { a: 1, b: 2, c: 3 };
+const obj2 = { ...obj1, z: 26 };
+// obj2 is { a: 1, b: 2, c: 3, z: 26 }
+```
+You could use the spread operator to clone objects (`obj2 = { ...obj1 };`), but be aware you only get shallow copies. If a property holds another object, the clone will refer to the same object.
+
+### 5. Regular Expression Named Capture Groups
+
+JavaScript regular expressions can return a match object — an array-like value containing matched strings. For example, to parse a date in YYYY-MM-DD format:
+```js
+const
+  reDate = /([0-9]{4})-([0-9]{2})-([0-9]{2})/,
+  match  = reDate.exec('2018-04-30'),
+  year   = match[1], // 2018
+  month  = match[2], // 04
+  day    = match[3]; // 30
+```
+It’s difficult to read, and changing the regular expression is also likely to change the match object indexes.
+
+ES2018 permits groups to be named using the notation ?<name> immediately after the opening capture bracket (. For example:
+```js
+const
+  reDate = /(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})/,
+  match  = reDate.exec('2018-04-30'),
+  year   = match.groups.year,  // 2018
+  month  = match.groups.month, // 04
+  day    = match.groups.day;   // 30
+```
+Any named group that fails to match has its property set to undefined.
+
+Named captures can also be used in replace() methods. For example, convert a date to US MM-DD-YYYY format:
+```js
+const
+  reDate = /(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})/,
+  d      = '2018-04-30',
+  usDate = d.replace(reDate, '$<month>-$<day>-$<year>');
+```
+
+### 6. Regular Expression lookbehind Assertions
+
+JavaScript currently supports lookahead assertions inside a regular expression. This means a match must occur but nothing is captured, and the assertion isn’t included in the overall matched string. For example, to capture the currency symbol from any price:
+```js
+const
+  reLookahead = /\D(?=\d+)/,
+  match       = reLookahead.exec('$123.89');
+
+console.log( match[0] ); // $
+```
+ES2018 introduces lookbehind assertions that work in the same way, but for preceding matches. We can therefore capture the price number and ignore the currency character:
+```js
+const
+  reLookbehind = /(?<=\D)\d+/,
+  match        = reLookbehind.exec('$123.89');
+
+console.log( match[0] ); // 123.89
+```
+This is a positive lookbehind assertion; a non-digit \D must exist. There’s also a negative lookbehind assertion, which sets that a value must not exist. For example:
+```js
+const
+  reLookbehindNeg = /(?<!\D)\d+/,
+  match           = reLookbehind.exec('$123.89');
+
+console.log( match[0] ); // null
+```
+
+### 7. Regular Expression s (dotAll) Flag
+
+A regular expression dot . matches any single character except carriage returns. The s flag changes this behavior so line terminators are permitted. For example:
+```js
+/hello.world/s.test('hello\nworld'); // true
+```
+
+### 8. Regular Expression Unicode Property Escapes
+
+Until now, it hasn’t been possible to access Unicode character properties natively in regular expressions. ES2018 adds Unicode property escapes — in the form \p{...} and \P{...} — in regular expressions that have the u (unicode) flag set. For example:
+```js
+const reGreekSymbol = /\p{Script=Greek}/u;
+reGreekSymbol.test('π'); // true
+```
+
+### 9.Template Literals Tweak
+
+Finally, all syntactic restrictions related to escape sequences in template literals have been removed.
+
+Previously, a \u started a unicode escape, an \x started a hex escape, and \ followed by a digit started an octal escape. This made it impossible to create certain strings such as a Windows file path C:\uuu\xxx\111.
