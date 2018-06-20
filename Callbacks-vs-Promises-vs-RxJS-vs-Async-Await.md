@@ -107,3 +107,4 @@ This problem is referred to as callback hell. It really can be a hell because yo
 Also don't forget error handling. It's not trivial to catch errors and handle them correctly when resting in callback hell. Indeed, you'll go even deeper into callback hell once you start handling different outcomes of your various asynchronous functions. Chances are, you want to run other asynchronous code if you encounter an error. Can you imagine where you'll end up with this?
 
 ## Promising a Better Future
+
