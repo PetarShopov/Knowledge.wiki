@@ -226,5 +226,3 @@ function foo() {
                          // to the top of `foo()`
 }
 console.log( a );   // 2
-
-### Q16: 
