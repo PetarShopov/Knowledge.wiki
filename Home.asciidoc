@@ -27,6 +27,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/JSON-Web-Token.-Using-JWT-with-Passport-authentication-for-nodejs-server[JSON Web Token - JWT]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Top-AngularJS-Interview-Questions[AngularJS Interview Questions]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Must-Know-Questions[Must know questions]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Top-JavaScript-Interview-Questions[Top JavaScript Interview Questions]
 
 ## Architecture 
 
