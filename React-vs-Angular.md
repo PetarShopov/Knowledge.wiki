@@ -104,4 +104,4 @@ However, React only has one-way binding. First, the model state is updated, and 
 
 I must admit that Angular’s method is easier to understand at first. However, as the project becomes larger React’s way results in a better data overview (making debugging much easier). Both concepts have their pros and cons. You need to understand the concepts and determine if this influences your framework decision.
 
-## 2/.TypeScript vs JavaScript/Flow
+## 3/.TypeScript vs JavaScript/Flow
