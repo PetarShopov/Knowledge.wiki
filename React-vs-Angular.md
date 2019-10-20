@@ -105,3 +105,101 @@ However, React only has one-way binding. First, the model state is updated, and 
 I must admit that Angular’s method is easier to understand at first. However, as the project becomes larger React’s way results in a better data overview (making debugging much easier). Both concepts have their pros and cons. You need to understand the concepts and determine if this influences your framework decision.
 
 ## 3/.TypeScript vs JavaScript/Flow
+React uses JavaScript, a dynamically-typed language (which means you don’t have to define the variable’s type). Because many developers already know and love JavaScript, this can be seen as a pro.
+
+Conversely, if you want to use Angular you’ll need to get comfortable with TypeScript. TypeScript is a statically typed language, which means you must define the variable’s type (string, number, array, etc). It is simply a transpiler that compiles TypeScript to JavaScript code, which also means you can write ES5 code in a TypeScript file.
+
+TypeScript’s purpose is to ensure a smooth transition for programmers with an Object Oriented Programming (OOP) background. TypeScript was also released in the period of ES5, and during that time, ES5 was not a class-based OOP language.
+
+Since then, JavaScript has grown and garnered lots of great changes. With ES6, you have modules, classes, spread operators, arrow functions, template literals and more. It allows developers to write declarative code while having the characteristics of a true OOP language (that is, including class-based structure).
+
+But, an advantage of TypeScript is that it offers more consistency in examples found online (React examples can be found in either ES5 or ES6).
+
+You should also probably know that you could use Flow to enable type checking within your React project. It’s a static type-checker developed by Facebook for JavaScript. If you so choose, you can also use TypeScript in your React project (although it isn’t natively included).
+
+**Ex1.** Property comparison between JavaScript and TypeScript
+```js
+// JavaScript (ES6)
+const name;
+
+// TypeScript
+const name: string; // <-- static typed!
+```
+**Ex2.** Argument comparison between JavaScript and TypeScript
+```js
+// JavaScript (ES6)
+function getName(name, age){
+   return name + age;
+}
+
+// TypeScript
+function getName(name: string, age: number){ // <-- static typed!
+   return name + age;
+}
+```
+**Ex3.** Here is a simple class-object comparison between JavaScript and TypeScript
+```js
+// JavaScript (ES6)
+class Greeter {
+   constructor(message) {
+      this.greeting = message;
+   }
+
+   greet() {
+      return "Hello, " + this.greeting;
+   }
+}
+
+   let greeter = new Greeter("JavaScript!");
+   greeter.greet()
+
+   //  Hello, JavaScript!
+
+// TypeScript
+class Greeter {  // <-- static typed!
+
+   greeting: string;
+
+   constructor(message: string) {
+      this.greeting = message;
+   }
+
+   greet() {
+      return "Hello, " + this.greeting;
+   }
+}
+
+   let greeter = new Greeter("TypeScript!");
+   greeter.greet()
+
+   //  Hello, TypeScript!
+```
+## 4/.Mobile Solutions of React vs. Angular
+Angular and React both offer solutions to create mobile applications.
+
+Ionic is a framework for developing hybrid mobile applications. It uses a Cordova container that is incorporated with Angular. Ionic provides a robust UI component library that is easy to set up and develop hybrid mobile applications with. However, the resulting app on a device is simply a web app inside of a native web view container. Because of this, the apps can be slow and laggy.
+
+React Native, on the other hand, is a platform developed by Facebook for creating truly native mobile applications using React. The syntax is slightly different, but there are much more similarities than differences. Unlike Ionic, which is simply a glorified web app, React Native produces a truly native UI. It also allows you to create your own components and bind them to native code written in Objective-C, Java, or Swift.
+
+## 5/.Testing in React vs. Angular
+Jest is used by Facebook to tests its React code. It is included in every React project and requires zero configuration to use. It also includes a powerful mocking library. Many times Jest is used in combination with Enzyme (a JavaScript testing utility used at Airbnb).
+
+Jasmine is a testing framework that can be used in Angular. Eric Elliott says that Jasmine “results in millions of ways to write tests and assertions, needing to carefully read each one to understand what it’s doing”. The output, in my opinion, is also very bloated and difficult to read. Here are some educational articles on the integration of Angular with Karma and Mocha.
+
+## 6/.Learning Curve of React vs. Angular
+An important decision you must make in choosing a new technology is its learning curve. The answer depends on your previous experience and familiarity with the related concepts. However, we can still try to assess the number of new things you’ll need to learn before you get started:
+
+React:
+The first thing you’ll learn in React is JSX. It may seem awkward to write at first, but it doesn’t add much complexity. You’ll also need to learn how to write components, manage internal state, and use props for configuration. You don’t need to learn any new logical structures or loops since all of this is plain JavaScript.
+
+Once you’re done learning the basics, you’ll need to learn a routing library (since React doesn’t come with one). I recommend react router v4. Next comes state management with Redux or MobX. I’ve already touched upon this subject, so I’ll skip this. Once you’ve learned the basics, a routing library, and state management library, you’re ready to start building apps!
+
+Angular:
+Angular has many topics to learn, starting from basic ones such as directives, modules, decorators, components, services, dependency injection, pipes, and templates. After that, there are more advanced topics such as change detection, zones, AoT compilation, and Rx.js.
+
+The entry barrier for Angular is clearly higher than for React. The sheer number of new concepts is confusing to newcomers. And even after you’ve started, the experience might be a bit rough since you need to keep in mind things like Rx.js subscription management and change detection performance.
+
+It may seem like React has a lower barrier for entry, and I would most certainly have to agree. However, that doesn’t mean that React is “better”. I encourage you to try both React and Angular to see which one you personally prefer.
+
+
+
