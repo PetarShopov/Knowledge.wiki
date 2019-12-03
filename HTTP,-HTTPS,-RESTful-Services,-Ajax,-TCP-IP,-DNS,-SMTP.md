@@ -150,3 +150,41 @@ $.ajax({
   dataType: dataType
 });
 ```
+## TCP/IP
+
+Short for transmission control protocol/Internet protocol, **TCP/IP** is a set of rules (protocols) governing communications among all computers on the Internet. More specifically, **TCP/IP** dictates how information should be packaged (turned into bundles of information called packets), sent, and received, as well as how to get to its destination.
+
+### How does TCP/IP work?
+
+As the name implies, **TCP/IP** is a combination of two separate protocols: **TCP** (transmission control protocol) and **IP** (Internet protocol). The Internet Protocol standard dictates the logistics of packets sent out over networks; it tells packets where to go and how to get there. IP allows any computer on the Internet to forward a packet to another computer that's one or more intervals closer to the packet's recipient. You can think of it like workers in a line passing boulders from a quarry to a mining cart.
+
+The Transmission Control Protocol is responsible for ensuring the reliable transmission of data across Internet-connected networks. **TCP** checks packets for errors and submits requests for re-transmissions if any are found.
+
+### Three of the most common TCP/IP protocols
+
+* **HTTP** - Used between a web client and a web server, for non-secure data transmissions. A web client (i.e., Internet browser on a computer) sends a request to a web server to view a web page. The web server receives that request and sends the web page information back to the web client.
+* **HTTPS** - Used between a web client and a web server, for secure data transmissions. Often used for sending credit card transaction data or private data from a web client (i.e., Internet browser on a computer) to a web server.
+* **FTP** - Used between two or more computers. One computer sends data to or receives data from another computer directly.
+
+### Domain names and TCP/IP addresses
+
+The **TCP/IP** address for a website or web server is not easy to remember. To remedy this issue, a domain name is used instead. For example, **216.58.216.164** is one of the IP address for Google and **google.com** is the domain name. Using this method, instead of a set of numbers, makes it much easier for users to remember Computer Hope's web address.
+
+### What are the different layers of TCP/IP?
+
+There are four total layers of **TCP/IP** protocol, listed below with a brief description.
+
+* **Network Access Layer** - This layer is concerned with building packets.
+* **Internet Layer** - This layer uses IP (Internet Protocol) to describe how packets are to be delivered.
+* **Transport Layer** - This layer utilizes UDP (User Datagram Protocol) and TCP (Transmission Control Protocol) to ensure the proper transmission of data.
+* **Application Layer** - This layer deals with application network processes. These processes include FTP (File Transfer Protocol), HTTP (Hypertext Transfer Protocol), and SMTP (Simple Mail Transfer Protocol).
+
+## DNS - Domain Name System
+
+The **Domain Name System** (**DNS**) is the phonebook of the Internet. Humans access information online through domain names, like nytimes.com or espn.com. Web browsers interact through Internet Protocol (IP) addresses. **DNS** translates domain names to IP addresses so browsers can load Internet resources.
+
+Each device connected to the Internet has a unique **IP** address which other machines use to find the device. **DNS** servers eliminate the need for humans to memorize IP addresses such as 192.168.1.1 (in IPv4), or more complex newer alphanumeric IP addresses such as 2400:cb00:2048:1::c629:d7a2 (in IPv6).
+
+## SMTP - Simple Mail Transfer Protocol
+
+Short for Simple Mail Transfer Protocol, **SMTP** is an Internet standard for the sending of e-mail messages over port 25. While it is mostly used for transfer from one mail server to another, some client mail applications use **SMTP** for relaying messages; whereas receiving happens via **POP** or **IMAP**.
