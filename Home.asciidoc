@@ -31,6 +31,10 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/React-vs-Angular[React vs Angular]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/MobX[MobX]
 
+## Computer Science
+
+1. link:https://github.com/PetarShopov/Knowledge/wiki/MobX[FUndamentals]
+
 ## Architecture 
 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Flux-Architecture[Flux]
