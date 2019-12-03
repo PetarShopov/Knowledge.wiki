@@ -33,7 +33,7 @@
 
 ## Computer Science
 
-1. link:https://github.com/PetarShopov/Knowledge/wiki/MobX[FUndamentals]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Computer-Science-Fundamentals[Fundamentals]
 
 ## Architecture 
 
