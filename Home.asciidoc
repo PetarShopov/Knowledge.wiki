@@ -31,9 +31,9 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/React-vs-Angular[React vs Angular]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/MobX[MobX]
 
-## Computer Science
+## Computer Science Fundamentals
 
-1. link:https://github.com/PetarShopov/Knowledge/wiki/Computer-Science-Fundamentals[Fundamentals]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Complexity-Analysis-and-Recursion[Complexity analysis and recursion]
 
 ## Architecture 
 
