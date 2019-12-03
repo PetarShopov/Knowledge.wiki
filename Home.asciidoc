@@ -34,6 +34,7 @@
 ## Computer Science Fundamentals
 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Complexity-Analysis-and-Recursion[Complexity analysis and recursion]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Searching-and-Sorting-Algorithms[Searching and Sorting Algorithms]
 
 ## Architecture 
 
