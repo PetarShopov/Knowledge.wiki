@@ -1,3 +1,5 @@
+-> https://www.rithmschool.com/courses/javascript-computer-science-fundamentals
+
 ## Big O Notation
 
 Algorithms are designed to solve different problems. Often we want to see how 'fast' is our solution compared to other. This is where **Big O Notation** comes. Big O notation is a concept borrowed from mathematics that gives you an approximate upper bound on the runtime of your algorithm based on the size of the data set that the algorithm will use. 
