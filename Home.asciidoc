@@ -36,6 +36,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Complexity-Analysis-and-Recursion[Complexity analysis and recursion]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Searching-and-Sorting-Algorithms[Searching and Sorting Algorithms]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Linked-Lists[Linked Lists]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/Stacks-and-Queues[Stacks and Queues]
 
 ## Architecture 
 
