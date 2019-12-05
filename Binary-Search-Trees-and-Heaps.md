@@ -41,7 +41,7 @@ There are many different kinds of trees used for many different purposes includi
 
 One type of tree is called a Binary Tree. This is a tree in which each node has at most two children. Among binary trees, the specific kind of tree that we will be looking at now is a Binary Search Tree. A binary search tree is a special kind of tree where each node is in a sorted order: all nodes to the left of a given node must have values less than the given node's value, and all nodes to the right of a given node must have values greater than the given node's value. Let's see what a BST looks like:
 
-
+![Binary search tree](https://github.com/PetarShopov/Knowledge/blob/master/screenshots/Binary_search_tree.png)
 
 Notice that in the above example, every node to the left of the root has a value less than 8; every node to the right of the root has a value greater than 8. Similarly, every node to the left of the 3 node has a value less than 3, while every node to the right of the 3 node has a value greater than 3.
 
