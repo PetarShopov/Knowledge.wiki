@@ -30,6 +30,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Top-JavaScript-Interview-Questions[Top JavaScript Interview Questions]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/React-vs-Angular[React vs Angular]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/MobX[MobX]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/TypeScript[TypeScript]
 
 ## Computer Science Fundamentals
 
