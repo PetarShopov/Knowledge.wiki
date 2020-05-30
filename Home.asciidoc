@@ -18,7 +18,7 @@
 1. link:https://github.com/PetarShopov/Knowledge/wiki/ECMAScript-2016,-2017-and-2018[ECMAScript 2016, 2017 and 2018] 
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Web-Workers.-Service-Workers.[Web Workers. Service Workers.
 ] 
-1. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax[HTTP, HTTPS, RESTful Services and AJAX]
+1. link:https://github.com/PetarShopov/Knowledge/wiki/HTTP,-HTTPS,-RESTful-Services,-Ajax,-TCP-IP,-DNS,-SMTP[HTTP, HTTPS, RESTful Services, AJAX, TCP IP, UDP, DNS, SMTP]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Introduction-to-window.fetch()[Introduction to window.fetch()]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/sessionStorage,-localStorage-and-Cookies[sessionStorage, localStorage and Cookies]
 1. link:https://github.com/PetarShopov/Knowledge/wiki/Module-Systems.-CommonJS-vs-AMD-vs-ES2015[Module Systems: CommonJS vs AMD vs ES2015]
